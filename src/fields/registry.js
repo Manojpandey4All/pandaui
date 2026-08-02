@@ -1,21 +1,6 @@
-// ─── Field type registry ──────────────────────────────────────────────────────
-// Every form field type — built-in or app-specific — is described here, so
-// UiModel can derive defaults, validation and the save payload from data rather
-// than from hardcoded switch arms.
-//
-// Register an app-specific type once at startup:
-//
-//   import { registerFieldType } from 'ui-kit'
-//   import OffDaysField from './OffDaysField'
-//
-//   registerFieldType('offdays', {
-//     component: OffDaysField,   // ({ col, value, values, onChange, onBlur, label, disabled, error, recordId })
-//     arrayValue: true,          // seeds [] for a new record
-//     validate: false,           // excluded from the Yup schema
-//     serialize: false,          // stripped from the create/update payload
-//   })
-//
-// …then use it from any model: { field: 'offDays', type: 'offdays' }.
+// Every field type — built-in or app-registered — is described here, so UiModel
+// can derive defaults, validation and the save payload from data instead of
+// hardcoded switch arms.
 
 const registry = new Map()
 
@@ -45,10 +30,9 @@ export const isValidatedFieldType = (type) => registry.get(type)?.validate !== f
 export const isSerializedFieldType = (type) => registry.get(type)?.serialize !== false
 export const registeredFieldTypes = () => Array.from(registry.keys())
 
-// ── Built-ins ────────────────────────────────────────────────────────────────
-// Components are attached by FormField at import time (registering them here
-// would be a circular import). These entries only declare value/validate/
-// serialize behaviour, which UiModel needs without pulling in any JSX.
+// Built-ins. FormField renders these itself — registering components here would
+// be a circular import — so the entries carry only the value/validate/serialize
+// behaviour UiModel needs without pulling in any JSX.
 registerFieldType('boolean', {})
 registerFieldType('number', {})
 registerFieldType('date', {})
@@ -60,10 +44,7 @@ registerFieldType('select', {})
 registerFieldType('lookup', {})
 registerFieldType('multilookup', { arrayValue: true })
 registerFieldType('imageUpload', {})
-// Persist through their own endpoints as the user edits them, so they are never
-// part of the record's create/update payload and carry no Yup rules.
 registerFieldType('image', { validate: false })
 registerFieldType('gallery', { arrayValue: true, validate: false, serialize: false })
 registerFieldType('collection', { arrayValue: true, validate: false, serialize: false })
-// Display-only.
 registerFieldType('preview', { validate: false, serialize: false })

@@ -1,338 +1,334 @@
-import { jsxs as f, jsx as r, Fragment as tt } from "react/jsx-runtime";
-import { createContext as Ae, useState as k, useCallback as $e, useContext as ze, useMemo as it, useEffect as H } from "react";
-import { Snackbar as nt, Alert as se, Stack as z, TextField as te, MenuItem as ee, InputAdornment as rt, Dialog as B, DialogTitle as ie, DialogContent as Q, DialogContentText as at, DialogActions as X, Button as D, CircularProgress as M, Box as C, Typography as S, Chip as ke, Tooltip as oe, IconButton as j, Grid as q, Card as ot, CardContent as lt, Avatar as De, Slider as st, FormControl as ce, InputLabel as Te, Select as Le, FormHelperText as de, FormControlLabel as Pe, Checkbox as Me, Paper as Ne, Divider as ct } from "@mui/material";
-import Fe from "axios";
-import * as O from "yup";
-import { useNavigate as Re, useParams as dt } from "react-router-dom";
-import { useQueryClient as ue, useQuery as pe } from "@tanstack/react-query";
-import { DataGrid as ut, GridFooterContainer as pt, GridPagination as mt } from "@mui/x-data-grid";
-import ft from "@mui/icons-material/Add";
-import ht from "@mui/icons-material/Refresh";
-import gt from "@mui/icons-material/Edit";
-import bt from "@mui/icons-material/Delete";
-import yt from "@mui/icons-material/Search";
-import { useFormik as me } from "formik";
-import { Add as vt, Edit as xt, Delete as Ve, CloudUpload as Ct, ArrowBack as wt } from "@mui/icons-material";
-import le from "@mui/icons-material/PhotoCamera";
-import St from "@mui/icons-material/Close";
-import kt from "react-easy-crop";
-const Ee = Ae(null);
-function Ft({ children: e }) {
-  const [t, i] = k({ open: !1, message: "", severity: "success" }), n = $e((o, l = "success") => i({ open: !0, message: o, severity: l }), []), a = {
-    success: (o) => n(o, "success"),
-    error: (o) => n(typeof o == "string" ? o : (o == null ? void 0 : o.message) || "Something went wrong", "error"),
-    info: (o) => n(o, "info"),
-    warning: (o) => n(o, "warning")
+import { jsxs as p, jsx as n, Fragment as ht } from "react/jsx-runtime";
+import { createContext as Re, useState as k, useCallback as Le, useContext as Oe, useMemo as We, useEffect as Q } from "react";
+import { Snackbar as mt, Alert as fe, Stack as D, TextField as ne, MenuItem as ie, Button as T, InputAdornment as $e, IconButton as V, Dialog as X, DialogTitle as oe, DialogContent as Z, DialogContentText as ft, DialogActions as Y, CircularProgress as W, Box as w, Typography as S, Chip as gt, Paper as re, Tooltip as he, LinearProgress as bt, Grid as K, Card as yt, CardContent as xt, Avatar as Ne, Slider as vt, FormControl as ge, InputLabel as Ee, Select as Ve, FormHelperText as be, FormControlLabel as _e, Checkbox as je } from "@mui/material";
+import Pe from "axios";
+import * as G from "yup";
+import { useNavigate as Ge, useParams as qe, useLocation as Ct } from "react-router-dom";
+import { useQueryClient as ye, useQuery as xe } from "@tanstack/react-query";
+import { DataGrid as wt, GridFooterContainer as St, GridPagination as Ft } from "@mui/x-data-grid";
+import { alpha as P, createTheme as kt } from "@mui/material/styles";
+import It from "@mui/icons-material/Add";
+import At from "@mui/icons-material/Refresh";
+import Dt from "@mui/icons-material/Edit";
+import zt from "@mui/icons-material/Delete";
+import Mt from "@mui/icons-material/Search";
+import Ke from "@mui/icons-material/Close";
+import Tt from "@mui/icons-material/InboxOutlined";
+import { useFormik as ve } from "formik";
+import { Add as $t, Edit as Pt, Delete as Be, CloudUpload as Rt, ArrowBack as Lt } from "@mui/icons-material";
+import me from "@mui/icons-material/PhotoCamera";
+import Ot from "react-easy-crop";
+const He = Re(null);
+function Wt({ children: e }) {
+  const [t, i] = k({ open: !1, message: "", severity: "success" }), r = Le((a, l = "success") => i({ open: !0, message: a, severity: l }), []), o = {
+    success: (a) => r(a, "success"),
+    error: (a) => r(typeof a == "string" ? a : (a == null ? void 0 : a.message) || "Something went wrong", "error"),
+    info: (a) => r(a, "info"),
+    warning: (a) => r(a, "warning")
   };
-  return /* @__PURE__ */ f(Ee.Provider, { value: a, children: [
+  return /* @__PURE__ */ p(He.Provider, { value: o, children: [
     e,
-    /* @__PURE__ */ r(
-      nt,
+    /* @__PURE__ */ n(
+      mt,
       {
         open: t.open,
         autoHideDuration: 4e3,
-        onClose: () => i((o) => ({ ...o, open: !1 })),
+        onClose: () => i((a) => ({ ...a, open: !1 })),
         anchorOrigin: { vertical: "bottom", horizontal: "center" },
-        children: /* @__PURE__ */ r(se, { severity: t.severity, variant: "filled", onClose: () => i((o) => ({ ...o, open: !1 })), children: t.message })
+        children: /* @__PURE__ */ n(fe, { severity: t.severity, variant: "filled", onClose: () => i((a) => ({ ...a, open: !1 })), children: t.message })
       }
     )
   ] });
 }
-const _ = () => ze(Ee);
-function It({ client: e, connections: t = {} }) {
-  const i = (a) => {
-    const o = t[a];
-    if (!o)
-      throw new Error(`[ui-kit] No connection for "${a}". Add it to the connections map on <ModelKitProvider>.`);
-    return o;
-  }, n = () => {
+const j = () => Oe(He);
+function Nt({ client: e, connections: t = {} }) {
+  const i = (o) => {
+    const a = t[o];
+    if (!a)
+      throw new Error(`[ui-kit] No connection for "${o}". Add it to the connections map on <ModelKitProvider>.`);
+    return a;
+  }, r = () => {
     if (!e) throw new Error("[ui-kit] No axios client configured on <ModelKitProvider>.");
     return e;
   };
   return {
-    list: (a, o = {}) => n().get(i(a), { params: o }),
-    load: (a, o) => n().get(i(a), { params: { id: o } }),
-    save: (a, { id: o, ...l } = {}) => o != null ? n().put(i(a), { id: o, ...l }) : n().post(i(a), l),
-    deleteOne: (a, o) => n().delete(i(a), { data: { id: o } })
+    list: (o, a = {}) => r().get(i(o), { params: a }),
+    load: (o, a) => r().get(i(o), { params: { id: a } }),
+    save: (o, { id: a, ...l } = {}) => a != null ? r().put(i(o), { id: a, ...l }) : r().post(i(o), l),
+    deleteOne: (o, a) => r().delete(i(o), { data: { id: a } })
   };
 }
-function Ci({ client: e, connections: t = {} }) {
-  const i = (n) => t[n] ?? `/${n}`;
+function _i({ client: e, connections: t = {} }) {
+  const i = (r) => t[r] ?? `/${r}`;
   return {
-    list: (n, a = {}) => e.get(i(n), { params: a }),
-    load: (n, a) => e.get(`${i(n)}/${a}`),
-    save: (n, { id: a, ...o } = {}) => a != null ? e.put(`${i(n)}/${a}`, o) : e.post(i(n), o),
-    deleteOne: (n, a) => e.delete(`${i(n)}/${a}`)
+    list: (r, o = {}) => e.get(i(r), { params: o }),
+    load: (r, o) => e.get(`${i(r)}/${o}`),
+    save: (r, { id: o, ...a } = {}) => o != null ? e.put(`${i(r)}/${o}`, a) : e.post(i(r), a),
+    deleteOne: (r, o) => e.delete(`${i(r)}/${o}`)
   };
 }
-const _e = Ae(null);
-function wi({
+const Ue = Re(null);
+function ji({
   children: e,
   client: t = null,
   connections: i = {},
-  crud: n = null,
-  getLookupValues: a = null,
-  uploadImage: o = null,
+  crud: r = null,
+  getLookupValues: o = null,
+  uploadImage: a = null,
   toast: l = !0
 }) {
-  const c = it(() => ({
-    // A caller-supplied crud wins outright; otherwise build the default
-    // convention over the axios instance. Both are validated lazily, so a page
-    // that never touches the network works without a client at all.
-    crud: n ?? It({ client: t, connections: i }),
-    getLookupValues: a,
-    uploadImage: o
-  }), [t, i, n, a, o]), s = /* @__PURE__ */ r(_e.Provider, { value: c, children: e });
-  return l ? /* @__PURE__ */ r(Ft, { children: s }) : s;
+  const d = We(() => ({
+    // The framework's convention is always the base; a caller-supplied `crud`
+    // overrides method by method, so `{ save }` alone keeps the default list,
+    // load and deleteOne. Everything is resolved lazily, so a screen that never
+    // hits the network works without a client at all.
+    crud: { ...Nt({ client: t, connections: i }), ...r ?? {} },
+    getLookupValues: o,
+    uploadImage: a
+  }), [t, i, r, o, a]), s = /* @__PURE__ */ n(Ue.Provider, { value: d, children: e });
+  return l ? /* @__PURE__ */ n(Wt, { children: s }) : s;
 }
-function fe() {
-  const e = ze(_e);
+function Ce() {
+  const e = Oe(Ue);
   if (!e) throw new Error("[ui-kit] Wrap your app in <ModelKitProvider>.");
   return e;
 }
-function he() {
-  return fe().crud;
+function we(e) {
+  const { crud: t } = Ce(), i = e == null ? void 0 : e.crud;
+  return We(() => i ? { ...t, ...i } : t, [t, i]);
 }
-const Oe = (e, t) => () => Promise.reject({ message: `[ui-kit] \`${e}\` fields need \`${t}\` on <ModelKitProvider>.` });
-function je() {
-  const { getLookupValues: e } = fe();
-  return e ?? Oe("lookup/multilookup", "getLookupValues");
+const Qe = (e, t) => () => Promise.reject({ message: `[ui-kit] \`${e}\` fields need \`${t}\` on <ModelKitProvider>.` });
+function Xe() {
+  const { getLookupValues: e } = Ce();
+  return e ?? Qe("lookup/multilookup", "getLookupValues");
 }
-function At() {
-  const { uploadImage: e } = fe();
-  return e ?? Oe("imageUpload", "uploadImage");
+function Et() {
+  const { uploadImage: e } = Ce();
+  return e ?? Qe("imageUpload", "uploadImage");
 }
-function $t({
+function Vt({
   accessKey: e = "mk_access",
   refreshKey: t = "mk_refresh",
   extraKeys: i = [],
-  storage: n = typeof localStorage < "u" ? localStorage : null
+  storage: r = typeof localStorage < "u" ? localStorage : null
 } = {}) {
-  const a = /* @__PURE__ */ new Map(), o = (s) => n ? n.getItem(s) : a.get(s) ?? null, l = (s, d) => n ? n.setItem(s, d) : a.set(s, d), c = (s) => n ? n.removeItem(s) : a.delete(s);
+  const o = /* @__PURE__ */ new Map(), a = (s) => r ? r.getItem(s) : o.get(s) ?? null, l = (s, u) => r ? r.setItem(s, u) : o.set(s, u), d = (s) => r ? r.removeItem(s) : o.delete(s);
   return {
     get access() {
-      return o(e);
+      return a(e);
     },
     get refresh() {
-      return o(t);
+      return a(t);
     },
-    set(s, d) {
-      s && l(e, s), d && l(t, d);
+    set(s, u) {
+      s && l(e, s), u && l(t, u);
     },
     clear() {
-      [e, t, ...i].forEach(c);
+      [e, t, ...i].forEach(d);
     }
   };
 }
-function Si({
+function Gi({
   baseURL: e = "",
   timeout: t = 2e4,
-  tokens: i = $t(),
+  tokens: i = Vt(),
   // Set to null to disable the refresh-and-retry behaviour entirely.
-  refresh: n = { url: null, buildBody: (c) => ({ refreshToken: c }), pick: (c) => (c == null ? void 0 : c.data) ?? c },
-  onUnauthorized: a = null,
+  refresh: r = { url: null, buildBody: (d) => ({ refreshToken: d }), pick: (d) => (d == null ? void 0 : d.data) ?? d },
+  onUnauthorized: o = null,
   // Sent so the backend can render dates in the operator's zone. Set false to skip.
-  sendTimezone: o = !0,
+  sendTimezone: a = !0,
   headers: l = {}
 } = {}) {
-  const c = Fe.create({ baseURL: e, timeout: t, headers: l });
-  return c.interceptors.request.use((s) => {
-    const d = i.access;
-    if (d && (s.headers.Authorization = `Bearer ${d}`), o) {
-      const m = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      m && (s.headers["X-Timezone"] = m);
+  const d = Pe.create({ baseURL: e, timeout: t, headers: l });
+  return d.interceptors.request.use((s) => {
+    const u = i.access;
+    if (u && (s.headers.Authorization = `Bearer ${u}`), a) {
+      const h = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      h && (s.headers["X-Timezone"] = h);
     }
     return s;
-  }), c.interceptors.response.use(
+  }), d.interceptors.response.use(
     (s) => s.data,
     async (s) => {
-      var m, p, h, g;
-      const d = s.config;
-      if (((m = s.response) == null ? void 0 : m.status) === 401 && d && !d._retried && (n != null && n.url) && i.refresh) {
-        d._retried = !0;
+      var h, f, x, b;
+      const u = s.config;
+      if (((h = s.response) == null ? void 0 : h.status) === 401 && u && !u._retried && (r != null && r.url) && i.refresh) {
+        u._retried = !0;
         try {
-          const { data: v } = await Fe.post(n.url, n.buildBody(i.refresh)), b = n.pick(v);
-          return i.set(b.accessToken, b.refreshToken), d.headers.Authorization = `Bearer ${b.accessToken}`, c(d);
+          const { data: v } = await Pe.post(r.url, r.buildBody(i.refresh)), m = r.pick(v);
+          return i.set(m.accessToken, m.refreshToken), u.headers.Authorization = `Bearer ${m.accessToken}`, d(u);
         } catch {
-          return i.clear(), a == null || a(), Promise.reject({ message: "Session expired. Please sign in again." });
+          return i.clear(), o == null || o(), Promise.reject({ message: "Session expired. Please sign in again." });
         }
       }
-      return ((p = s.response) == null ? void 0 : p.status) === 401 && !(n != null && n.url) && (i.clear(), a == null || a()), (g = (h = s.response) == null ? void 0 : h.data) != null && g.error ? Promise.reject(s.response.data.error) : s.code === "ECONNABORTED" ? Promise.reject({ message: "Request timed out. Check your connection." }) : Promise.reject({ message: s.message || "Network error" });
+      return ((f = s.response) == null ? void 0 : f.status) === 401 && !(r != null && r.url) && (i.clear(), o == null || o()), (b = (x = s.response) == null ? void 0 : x.data) != null && b.error ? Promise.reject(s.response.data.error) : s.code === "ECONNABORTED" ? Promise.reject({ message: "Request timed out. Check your connection." }) : Promise.reject({ message: s.message || "Network error" });
     }
-  ), c;
+  ), d;
 }
-const ki = {
+const qi = {
   headers: { "Content-Type": "multipart/form-data" },
   timeout: 12e4,
   transformRequest: (e) => e
-}, G = { locale: "en-IN", currency: "INR" };
-function Fi({ locale: e, currency: t } = {}) {
-  e && (G.locale = e), t && (G.currency = t);
+}, H = { locale: "en-IN", currency: "INR" };
+function Ki({ locale: e, currency: t } = {}) {
+  e && (H.locale = e), t && (H.currency = t);
 }
-const Ii = (e) => new Intl.NumberFormat(G.locale, {
+const Bi = (e) => new Intl.NumberFormat(H.locale, {
   style: "currency",
-  currency: G.currency,
+  currency: H.currency,
   maximumFractionDigits: 2
-}).format(Number(e || 0)), zt = (e) => e ? new Date(e).toLocaleString(G.locale, { dateStyle: "medium", timeStyle: "short" }) : "—", Ai = (e) => e ? new Date(e).toLocaleDateString(G.locale, { dateStyle: "medium" }) : "—", E = /* @__PURE__ */ new Map();
-function T(e, t = {}) {
+}).format(Number(e || 0)), _t = (e) => e ? new Date(e).toLocaleString(H.locale, { dateStyle: "medium", timeStyle: "short" }) : "—", Hi = (e) => e ? new Date(e).toLocaleDateString(H.locale, { dateStyle: "medium" }) : "—", _ = /* @__PURE__ */ new Map();
+function $(e, t = {}) {
   if (!e) throw new Error("[ui-kit] registerFieldType needs a type name.");
-  return E.set(e, {
+  return _.set(e, {
     component: t.component ?? null,
     arrayValue: t.arrayValue ?? !1,
     validate: t.validate ?? !0,
     serialize: t.serialize ?? !0
-  }), E.get(e);
+  }), _.get(e);
 }
-const $i = (e) => E.get(e) ?? null, Dt = (e) => {
+const Ui = (e) => _.get(e) ?? null, jt = (e) => {
   var t;
-  return ((t = E.get(e)) == null ? void 0 : t.component) ?? null;
-}, Tt = (e) => {
+  return ((t = _.get(e)) == null ? void 0 : t.component) ?? null;
+}, Gt = (e) => {
   var t;
-  return ((t = E.get(e)) == null ? void 0 : t.arrayValue) === !0;
-}, Lt = (e) => {
+  return ((t = _.get(e)) == null ? void 0 : t.arrayValue) === !0;
+}, qt = (e) => {
   var t;
-  return ((t = E.get(e)) == null ? void 0 : t.validate) !== !1;
-}, Pt = (e) => {
+  return ((t = _.get(e)) == null ? void 0 : t.validate) !== !1;
+}, Kt = (e) => {
   var t;
-  return ((t = E.get(e)) == null ? void 0 : t.serialize) !== !1;
-}, zi = () => Array.from(E.keys());
-T("boolean", {});
-T("number", {});
-T("date", {});
-T("datetime", {});
-T("time", {});
-T("email", {});
-T("textarea", {});
-T("select", {});
-T("lookup", {});
-T("multilookup", { arrayValue: !0 });
-T("imageUpload", {});
-T("image", { validate: !1 });
-T("gallery", { arrayValue: !0, validate: !1, serialize: !1 });
-T("collection", { arrayValue: !0, validate: !1, serialize: !1 });
-T("preview", { validate: !1, serialize: !1 });
-class Di {
+  return ((t = _.get(e)) == null ? void 0 : t.serialize) !== !1;
+}, Qi = () => Array.from(_.keys());
+$("boolean", {});
+$("number", {});
+$("date", {});
+$("datetime", {});
+$("time", {});
+$("email", {});
+$("textarea", {});
+$("select", {});
+$("lookup", {});
+$("multilookup", { arrayValue: !0 });
+$("imageUpload", {});
+$("image", { validate: !1 });
+$("gallery", { arrayValue: !0, validate: !1, serialize: !1 });
+$("collection", { arrayValue: !0, validate: !1, serialize: !1 });
+$("preview", { validate: !1, serialize: !1 });
+class Xi {
   constructor(t) {
     const {
       api: i,
-      title: n = "",
-      subtitle: a = "",
-      columns: o = [],
+      title: r = "",
+      subtitle: o = "",
+      columns: a = [],
       customFilters: l = [],
-      gridActions: c = null,
+      gridActions: d = null,
       formActions: s = null,
-      rowActions: d = null,
-      dialogTitle: m = null,
-      editable: p = !0,
-      creatable: h,
-      loadDetail: g = !1,
+      rowActions: u = null,
+      dialogTitle: h = null,
+      editable: f = !0,
+      creatable: x,
+      loadDetail: b = !1,
       validateFn: v = null,
-      save: b = null,
-      sectionSpan: y = {},
-      headerActions: x = null,
-      limit: w = 50,
-      height: A = 620,
-      timestamps: L = !0,
-      deletable: F,
-      combos: $ = [],
-      labelFields: R = ["name", "title", "subject", "label"]
+      save: m = null,
+      crud: y = null,
+      sectionSpan: g = {},
+      headerActions: F = null,
+      limit: z = 50,
+      height: M = 620,
+      timestamps: C = !0,
+      deletable: A,
+      combos: R = [],
+      labelFields: L = ["name", "title", "subject", "label"]
     } = t;
     Object.assign(this, {
       api: i,
-      title: n,
-      subtitle: a,
-      columns: o,
+      title: r,
+      subtitle: o,
+      columns: a,
       customFilters: l,
-      gridActions: c,
+      gridActions: d,
       formActions: s,
-      rowActions: d,
-      dialogTitle: m,
-      editable: p,
-      loadDetail: g,
+      rowActions: u,
+      dialogTitle: h,
+      editable: f,
+      loadDetail: b,
       validateFn: v,
-      save: b,
-      sectionSpan: y,
-      headerActions: x,
-      limit: w,
-      height: A,
-      timestamps: L,
-      combos: $,
-      labelFields: R
-    }), this.creatable = h ?? p, this.deletable = F ?? p;
+      save: m,
+      crud: y,
+      sectionSpan: g,
+      headerActions: F,
+      limit: z,
+      height: M,
+      timestamps: C,
+      combos: R,
+      labelFields: L
+    }), this.creatable = x ?? f, this.deletable = A ?? f;
   }
-  // Every grid ends with when the record was created and when it was last
-  // changed, appended here rather than repeated in each model. A model that
-  // already declares one of these fields keeps its own version (e.g. Bookings'
-  // "Booked 5 min ago" timer), and `timestamps: false` opts out entirely.
-  //
-  // Entities with no `updatedAt` column in the schema — append-only ones like
-  // AuditLog and Review — simply render "—" in Modified On, which is the truth.
+  // Created On / Modified On, appended rather than repeated in every model. A
+  // model declaring either field keeps its own; `timestamps: false` opts out.
   _timestampColumns(t) {
     if (!this.timestamps) return [];
-    const i = new Set(t.map((a) => a.field)), n = (a, o) => ({
-      field: a,
-      headerName: o,
+    const i = new Set(t.map((o) => o.field)), r = (o, a) => ({
+      field: o,
+      headerName: a,
       width: 165,
       readOnly: !0,
       hideInForm: !0,
       type: "date",
       filterable: !1,
       valueGetter: (l) => l ? new Date(l) : null,
-      valueFormatter: (l) => l ? zt(l) : "—"
+      valueFormatter: (l) => l ? _t(l) : "—"
     });
     return [
-      ...i.has("createdAt") ? [] : [n("createdAt", "Created On")],
-      ...i.has("updatedAt") ? [] : [n("updatedAt", "Modified On")]
+      ...i.has("createdAt") ? [] : [r("createdAt", "Created On")],
+      ...i.has("updatedAt") ? [] : [r("updatedAt", "Modified On")]
     ];
   }
-  // Grid shows every column except form-only fields (`hideInGrid`). This lets a
-  // model carry ALL fields for the form while keeping the table lean.
   getGridColumns() {
     const t = this.columns.filter((i) => !i.hideInGrid);
     return [...t, ...this._timestampColumns(t)];
   }
-  // Form shows every column except the actions cell and `hideInForm` fields.
   getFormFields() {
     return this.columns.filter((t) => t.field !== "__actions__" && !t.hideInForm);
   }
-  // Group form fields into titled sections (col.section). Preserves column order;
-  // fields without a section fall into 'Details'. Drives the card-based layout.
   getFormSections() {
     const t = [], i = /* @__PURE__ */ new Map();
-    for (const n of this.getFormFields()) {
-      const a = n.section || "Details";
-      i.has(a) || (i.set(a, []), t.push(a)), i.get(a).push(n);
+    for (const r of this.getFormFields()) {
+      const o = r.section || "Details";
+      i.has(o) || (i.set(o, []), t.push(o)), i.get(o).push(r);
     }
-    return t.map((n) => ({ section: n, fields: i.get(n) }));
+    return t.map((r) => ({ section: r, fields: i.get(r) }));
   }
   getDefaultValues(t = {}) {
     const i = {};
     t.id != null && (i.id = t.id);
-    for (const n of this.getFormFields()) {
-      const a = n.formValue ? n.formValue(t) : t[n.field], o = a ?? n.defaultValue;
-      if (Tt(n.type)) {
-        i[n.field] = Array.isArray(o) ? o : [];
+    for (const r of this.getFormFields()) {
+      const o = r.formValue ? r.formValue(t) : t[r.field], a = o ?? r.defaultValue;
+      if (Gt(r.type)) {
+        i[r.field] = Array.isArray(a) ? a : [];
         continue;
       }
-      switch (n.type) {
+      switch (r.type) {
         case "boolean":
-          i[n.field] = o ?? !1;
+          i[r.field] = a ?? !1;
           break;
         case "number":
-          i[n.field] = o != null ? String(o) : "";
+          i[r.field] = a != null ? String(a) : "";
           break;
         case "date": {
-          const l = o ? new Date(o) : null;
-          i[n.field] = l && !isNaN(l) ? l.toISOString().slice(0, 10) : "";
+          const l = a ? new Date(a) : null;
+          i[r.field] = l && !isNaN(l) ? l.toISOString().slice(0, 10) : "";
           break;
         }
         case "datetime": {
-          const l = o ? new Date(o) : null;
-          i[n.field] = l && !isNaN(l) ? l.toISOString().slice(0, 16) : "";
+          const l = a ? new Date(a) : null;
+          i[r.field] = l && !isNaN(l) ? l.toISOString().slice(0, 16) : "";
           break;
         }
         default:
-          i[n.field] = o != null ? String(o) : "";
+          i[r.field] = a != null ? String(a) : "";
       }
     }
     return i;
@@ -340,126 +336,172 @@ class Di {
   getValidationSchema() {
     const t = {};
     for (const i of this.getFormFields()) {
-      if (i.readOnly || !Lt(i.type)) continue;
-      const n = i.formLabel ?? i.headerName ?? i.field;
-      let a;
+      if (i.readOnly || !qt(i.type)) continue;
+      const r = i.formLabel ?? i.headerName ?? i.field;
+      let o;
       switch (i.type) {
         case "boolean":
-          a = O.boolean();
+          o = G.boolean();
           break;
         case "multilookup":
-          a = O.array().of(O.string()), i.required && (a = a.min(1, `Select at least one ${n.toLowerCase()}`)), t[i.field] = a.label(n);
+          o = G.array().of(G.string()), i.required && (o = o.min(1, `Select at least one ${r.toLowerCase()}`)), t[i.field] = o.label(r);
           continue;
         case "number":
-          a = O.number().transform((o, l) => l === "" ? void 0 : Number(l)).typeError(`${n} must be a number`), i.min != null && (a = a.min(i.min, `Minimum value is ${i.min}`)), i.max != null && (a = a.max(i.max, `Maximum value is ${i.max}`));
+          o = G.number().transform((a, l) => l === "" ? void 0 : Number(l)).typeError(`${r} must be a number`), i.min != null && (o = o.min(i.min, `Minimum value is ${i.min}`)), i.max != null && (o = o.max(i.max, `Maximum value is ${i.max}`));
           break;
         case "email":
-          a = O.string().email("Invalid email address"), i.minLength != null && (a = a.min(i.minLength, `Minimum ${i.minLength} characters`)), i.maxLength != null && (a = a.max(i.maxLength, `Maximum ${i.maxLength} characters`));
+          o = G.string().email("Invalid email address"), i.minLength != null && (o = o.min(i.minLength, `Minimum ${i.minLength} characters`)), i.maxLength != null && (o = o.max(i.maxLength, `Maximum ${i.maxLength} characters`));
           break;
         default:
-          a = O.string(), i.minLength != null && (a = a.min(i.minLength, `Minimum ${i.minLength} characters`)), i.maxLength != null && (a = a.max(i.maxLength, `Maximum ${i.maxLength} characters`)), i.pattern && (a = a.matches(i.pattern, i.patternMessage ?? "Invalid format"));
+          o = G.string(), i.minLength != null && (o = o.min(i.minLength, `Minimum ${i.minLength} characters`)), i.maxLength != null && (o = o.max(i.maxLength, `Maximum ${i.maxLength} characters`)), i.pattern && (o = o.matches(i.pattern, i.patternMessage ?? "Invalid format"));
       }
-      a = a.label(n), i.required && i.showIf ? a = a.nullable().optional().test(
+      o = o.label(r), i.required && i.showIf ? o = o.nullable().optional().test(
         "required-when-visible",
-        `${n} is required`,
-        function(o) {
-          return !i.showIf(this.parent) || o != null && o !== "";
+        `${r} is required`,
+        function(a) {
+          return !i.showIf(this.parent) || a != null && a !== "";
         }
-      ) : i.required ? a = a.required(`${n} is required`) : i.type !== "boolean" && (a = a.nullable().optional()), t[i.field] = a;
+      ) : i.required ? o = o.required(`${r} is required`) : i.type !== "boolean" && (o = o.nullable().optional()), t[i.field] = o;
     }
-    return O.object(t);
+    return G.object(t);
   }
   getFieldValue(t, i) {
     if (t.formValue) return t.formValue(i);
-    const n = i[t.field];
-    return t.valueGetter ? t.valueGetter(n) : t.valueFormatter ? t.valueFormatter(n) : n ?? "—";
+    const r = i[t.field];
+    return t.valueGetter ? t.valueGetter(r) : t.valueFormatter ? t.valueFormatter(r) : r ?? "—";
   }
-  // "Users: Emily" — the record's own label after the model title. Which field
-  // carries that label varies by entity, so `labelFields` lists the candidates
-  // in priority order; `dialogTitle(row)` overrides the whole thing.
   getDialogTitle(t) {
     if (this.dialogTitle) return this.dialogTitle(t);
-    const n = this.labelFields.map((a) => t == null ? void 0 : t[a]).find((a) => a != null && a !== "") ?? (t != null && t.id ? `#${t.id}` : "");
-    return `${this.title}${n ? ": " + n : ""}`;
+    const r = this.labelFields.map((o) => t == null ? void 0 : t[o]).find((o) => o != null && o !== "") ?? (t != null && t.id ? `#${t.id}` : "");
+    return `${this.title}${r ? ": " + r : ""}`;
   }
-  // Strip read-only + display-only fields before create/update.
   serialize(t) {
     const i = {};
     t.id != null && (i.id = t.id);
-    for (const n of this.getFormFields()) {
-      if (n.readOnly || !Pt(n.type)) continue;
-      let a = t[n.field];
-      n.type === "number" && (a = a === "" ? null : Number(a)), i[n.field] = a;
+    for (const r of this.getFormFields()) {
+      if (r.readOnly || !Kt(r.type)) continue;
+      let o = t[r.field];
+      r.type === "number" && (o = o === "" ? null : Number(o)), i[r.field] = o;
     }
     return i;
   }
 }
-function Mt({ filter: e, value: t, onChange: i }) {
-  const [n, a] = k(t ?? "");
-  return H(() => {
-    a(t ?? "");
-  }, [t]), H(() => {
-    const o = setTimeout(() => {
-      n !== (t ?? "") && i(e.field, n);
+function Bt({ filter: e, value: t, onChange: i }) {
+  const [r, o] = k(t ?? "");
+  return Q(() => {
+    o(t ?? "");
+  }, [t]), Q(() => {
+    const a = setTimeout(() => {
+      r !== (t ?? "") && i(e.field, r);
     }, 350);
-    return () => clearTimeout(o);
-  }, [n]), /* @__PURE__ */ r(
-    te,
+    return () => clearTimeout(a);
+  }, [r]), /* @__PURE__ */ n(
+    ne,
     {
       size: "small",
       placeholder: e.placeholder ?? "Search…",
-      value: n,
-      onChange: (o) => a(o.target.value),
-      InputProps: { startAdornment: /* @__PURE__ */ r(rt, { position: "start", children: /* @__PURE__ */ r(yt, { fontSize: "small" }) }) },
-      sx: { minWidth: 260 }
+      value: r,
+      onChange: (a) => o(a.target.value),
+      InputProps: {
+        startAdornment: /* @__PURE__ */ n($e, { position: "start", children: /* @__PURE__ */ n(Mt, { sx: { fontSize: 18, color: "text.disabled" } }) }),
+        endAdornment: r ? /* @__PURE__ */ n($e, { position: "end", children: /* @__PURE__ */ n(V, { size: "small", onClick: () => o(""), edge: "end", children: /* @__PURE__ */ n(Ke, { sx: { fontSize: 15 } }) }) }) : null
+      },
+      sx: { minWidth: 260, flexGrow: { xs: 1, sm: 0 } }
     }
   );
 }
-function Nt({ filters: e = [], filterValues: t = {}, onFilterChange: i, combos: n = {} }) {
-  return e.length ? /* @__PURE__ */ r(z, { direction: "row", spacing: 1.5, flexWrap: "wrap", useFlexGap: !0, sx: { mb: 2 }, children: e.map((a) => {
-    if (a.type === "search")
-      return /* @__PURE__ */ r(Mt, { filter: a, value: t[a.field], onChange: i }, a.field);
-    if (a.type === "select") {
-      const o = a.optionsFromCombo ? (n[a.optionsFromCombo] || []).map((l) => ({ value: l.value, label: l.value })) : a.options;
-      return /* @__PURE__ */ f(
-        te,
-        {
-          select: !0,
-          size: "small",
-          label: a.label,
-          value: t[a.field] ?? "",
-          onChange: (l) => i(a.field, l.target.value),
-          sx: { minWidth: a.minWidth ?? 160 },
-          children: [
-            /* @__PURE__ */ r(ee, { value: "", children: "All" }),
-            o.map((l) => /* @__PURE__ */ r(ee, { value: l.value, children: l.label }, l.value))
-          ]
-        },
-        a.field
-      );
+function Ht({ filters: e = [], filterValues: t = {}, onFilterChange: i, onClear: r, combos: o = {} }) {
+  if (!e.length) return null;
+  const a = e.some((l) => {
+    const d = t[l.field];
+    return d != null && d !== "";
+  });
+  return /* @__PURE__ */ p(
+    D,
+    {
+      direction: "row",
+      spacing: 1.25,
+      flexWrap: "wrap",
+      useFlexGap: !0,
+      alignItems: "center",
+      sx: { px: 2, py: 1.75, borderBottom: "1px solid", borderColor: "divider" },
+      children: [
+        e.map((l) => {
+          if (l.type === "search")
+            return /* @__PURE__ */ n(Bt, { filter: l, value: t[l.field], onChange: i }, l.field);
+          if (l.type === "select") {
+            const d = l.optionsFromCombo ? (o[l.optionsFromCombo] || []).map((s) => ({ value: s.value, label: s.value })) : l.options;
+            return /* @__PURE__ */ p(
+              ne,
+              {
+                select: !0,
+                size: "small",
+                label: l.label,
+                value: t[l.field] ?? "",
+                onChange: (s) => i(l.field, s.target.value),
+                sx: { minWidth: l.minWidth ?? 160 },
+                children: [
+                  /* @__PURE__ */ n(ie, { value: "", children: "All" }),
+                  d.map((s) => /* @__PURE__ */ n(ie, { value: s.value, children: s.label }, s.value))
+                ]
+              },
+              l.field
+            );
+          }
+          return null;
+        }),
+        a && r && /* @__PURE__ */ n(T, { size: "small", color: "inherit", onClick: r, sx: { color: "text.secondary", ml: "auto" }, children: "Clear filters" })
+      ]
     }
-    return null;
-  }) }) : null;
+  );
 }
-function Rt({ title: e, subtitle: t, action: i }) {
-  return /* @__PURE__ */ f(z, { direction: "row", alignItems: "flex-start", justifyContent: "space-between", sx: { mb: 3 }, children: [
-    /* @__PURE__ */ f(C, { children: [
-      /* @__PURE__ */ r(S, { variant: "h5", children: e }),
-      t && /* @__PURE__ */ r(S, { variant: "body2", color: "text.secondary", children: t })
-    ] }),
-    i
+function Ut({ title: e, subtitle: t, action: i }) {
+  return /* @__PURE__ */ p(
+    D,
+    {
+      direction: { xs: "column", sm: "row" },
+      alignItems: { xs: "stretch", sm: "center" },
+      justifyContent: "space-between",
+      gap: 2,
+      sx: { mb: 2.5 },
+      children: [
+        /* @__PURE__ */ p(w, { sx: { minWidth: 0 }, children: [
+          /* @__PURE__ */ n(S, { variant: "h5", sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: e }),
+          t && /* @__PURE__ */ n(S, { variant: "body2", color: "text.secondary", sx: { mt: 0.25 }, children: t })
+        ] }),
+        i
+      ]
+    }
+  );
+}
+function Qt({ label: e = "Loading…" }) {
+  return /* @__PURE__ */ p(w, { sx: { display: "flex", flexDirection: "column", alignItems: "center", gap: 2, py: 10 }, children: [
+    /* @__PURE__ */ n(W, { size: 26, thickness: 4 }),
+    /* @__PURE__ */ n(S, { variant: "body2", color: "text.secondary", children: e })
   ] });
 }
-function Vt({ label: e = "Loading…" }) {
-  return /* @__PURE__ */ f(C, { sx: { display: "flex", flexDirection: "column", alignItems: "center", gap: 2, py: 8 }, children: [
-    /* @__PURE__ */ r(M, {}),
-    /* @__PURE__ */ r(S, { variant: "body2", color: "text.secondary", children: e })
+function Xt({ message: e = "Nothing here yet.", hint: t }) {
+  return /* @__PURE__ */ p(D, { alignItems: "center", justifyContent: "center", spacing: 1, sx: { py: 6, px: 3, textAlign: "center" }, children: [
+    /* @__PURE__ */ n(
+      w,
+      {
+        sx: (i) => ({
+          width: 44,
+          height: 44,
+          borderRadius: "50%",
+          display: "grid",
+          placeItems: "center",
+          bgcolor: P(i.palette.text.primary, 0.05),
+          color: "text.disabled"
+        }),
+        children: /* @__PURE__ */ n(Tt, { fontSize: "small" })
+      }
+    ),
+    /* @__PURE__ */ n(S, { variant: "body2", sx: { fontWeight: 600 }, children: e }),
+    t && /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", children: t })
   ] });
 }
-function Ti({ message: e = "Nothing here yet." }) {
-  return /* @__PURE__ */ r(C, { sx: { py: 8, textAlign: "center" }, children: /* @__PURE__ */ r(S, { variant: "body2", color: "text.secondary", children: e }) });
-}
-const Ie = {
+const Zt = {
   active: "success",
   approved: "success",
   confirmed: "success",
@@ -480,362 +522,460 @@ const Ie = {
   closed: "default",
   inactive: "default"
 };
-function Li({ value: e, size: t = "small" }) {
-  if (e == null || e === "") return /* @__PURE__ */ r(ke, { label: "—", size: t });
-  const i = String(e).toLowerCase();
-  return /* @__PURE__ */ r(
-    ke,
+function Zi({ value: e, size: t = "small" }) {
+  if (e == null || e === "") return /* @__PURE__ */ n(S, { variant: "body2", color: "text.disabled", children: "—" });
+  const i = String(e).toLowerCase(), r = Zt[i] || "default";
+  return /* @__PURE__ */ n(
+    gt,
     {
-      label: String(e).replace(/_/g, " "),
       size: t,
-      color: Ie[i] || "default",
-      variant: Ie[i] ? "filled" : "outlined",
-      sx: { textTransform: "capitalize" }
+      label: String(e).replace(/_/g, " "),
+      sx: (o) => {
+        const a = r === "default" ? o.palette.text.secondary : o.palette[r].main;
+        return {
+          textTransform: "capitalize",
+          fontWeight: 600,
+          border: "1px solid",
+          borderColor: P(a, 0.22),
+          bgcolor: P(a, 0.1),
+          color: o.palette.mode === "dark" ? a : P(a, 0.95),
+          "& .MuiChip-label": { px: 1 }
+        };
+      }
     }
   );
 }
-function Et({ open: e, title: t, message: i, confirmLabel: n = "Confirm", danger: a, onConfirm: o, onClose: l, loading: c }) {
-  return /* @__PURE__ */ f(B, { open: e, onClose: c ? void 0 : l, maxWidth: "xs", fullWidth: !0, children: [
-    /* @__PURE__ */ r(ie, { children: t }),
-    /* @__PURE__ */ r(Q, { children: /* @__PURE__ */ r(at, { children: i }) }),
-    /* @__PURE__ */ f(X, { sx: { px: 3, pb: 2 }, children: [
-      /* @__PURE__ */ r(D, { onClick: l, disabled: c, children: "Cancel" }),
-      /* @__PURE__ */ r(D, { onClick: o, disabled: c, variant: "contained", color: a ? "error" : "primary", children: c ? /* @__PURE__ */ r(M, { size: 20 }) : n })
-    ] })
-  ] });
+function Yt({ open: e, title: t, message: i, confirmLabel: r = "Confirm", danger: o, onConfirm: a, onClose: l, loading: d }) {
+  return /* @__PURE__ */ p(
+    X,
+    {
+      open: e,
+      onClose: d ? void 0 : l,
+      maxWidth: "xs",
+      fullWidth: !0,
+      PaperProps: { sx: { borderRadius: 3, p: 0.5 } },
+      children: [
+        /* @__PURE__ */ n(oe, { sx: { fontWeight: 700, pb: 1 }, children: t }),
+        /* @__PURE__ */ n(Z, { children: /* @__PURE__ */ n(ft, { sx: { fontSize: 14 }, children: i }) }),
+        /* @__PURE__ */ p(Y, { sx: { px: 3, pb: 2.5, gap: 1 }, children: [
+          /* @__PURE__ */ n(T, { onClick: l, disabled: d, color: "inherit", children: "Cancel" }),
+          /* @__PURE__ */ n(
+            T,
+            {
+              onClick: a,
+              disabled: d,
+              variant: "contained",
+              color: o ? "error" : "primary",
+              sx: { minWidth: 96 },
+              children: d ? /* @__PURE__ */ n(W, { size: 18, color: "inherit" }) : r
+            }
+          )
+        ] })
+      ]
+    }
+  );
 }
-function _t({ onRefresh: e }) {
-  const [t, i] = k(!1);
-  return /* @__PURE__ */ f(pt, { children: [
-    /* @__PURE__ */ r(oe, { title: "Refresh", children: /* @__PURE__ */ r(j, { size: "small", onClick: () => {
-      i(!0), e();
-    }, sx: { ml: 1 }, children: /* @__PURE__ */ r(
-      ht,
-      {
-        fontSize: "small",
-        onAnimationEnd: () => i(!1),
-        sx: {
-          animation: t ? "gridRefreshSpin 0.6s ease" : "none",
-          "@keyframes gridRefreshSpin": { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } }
+function Jt({ onRefresh: e, rowCount: t, label: i }) {
+  const [r, o] = k(!1);
+  return /* @__PURE__ */ p(St, { sx: { px: 1, borderTop: "1px solid", borderColor: "divider" }, children: [
+    /* @__PURE__ */ p(D, { direction: "row", alignItems: "center", spacing: 0.5, sx: { pl: 1 }, children: [
+      /* @__PURE__ */ n(he, { title: "Refresh", children: /* @__PURE__ */ n(V, { size: "small", onClick: () => {
+        o(!0), e();
+      }, children: /* @__PURE__ */ n(
+        At,
+        {
+          fontSize: "small",
+          onAnimationEnd: () => o(!1),
+          sx: {
+            animation: r ? "gridRefreshSpin 0.6s ease" : "none",
+            "@keyframes gridRefreshSpin": { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } }
+          }
         }
-      }
-    ) }) }),
-    /* @__PURE__ */ r(mt, {})
+      ) }) }),
+      /* @__PURE__ */ p(S, { variant: "caption", color: "text.secondary", children: [
+        t,
+        " ",
+        i,
+        t === 1 ? "" : "s"
+      ] })
+    ] }),
+    /* @__PURE__ */ n(Ft, {})
   ] });
 }
-function Pi({ model: e }) {
-  var Se;
-  const t = e.api, i = e.getGridColumns(), n = e.customFilters ?? [], a = i.filter((u) => u.headerFilter && u.lookupKey).map((u) => u.lookupKey), o = Array.from(/* @__PURE__ */ new Set([...e.combos ?? [], ...a])).join(","), l = e.height ?? 620, c = [5, 10, 20, 50, 100], s = Object.fromEntries(n.map((u) => [u.field, u.defaultValue ?? ""])), d = ue(), m = Re(), p = _(), { list: h, deleteOne: g } = he(), v = () => d.invalidateQueries({ queryKey: [t] }), b = e.editable, y = e.deletable ?? e.editable, [x, w] = k(s), [A, L] = k({ items: [] }), [F, $] = k(0), [R, U] = k(e.limit ?? 50), [P, ne] = k(null), [We, be] = k(!1), qe = async () => {
-    if (P) {
-      be(!0);
+function ei() {
+  return /* @__PURE__ */ n(bt, { sx: { height: 2 } });
+}
+function Ze({ model: e, basePath: t, onOpen: i, onNew: r }) {
+  var Te;
+  const o = e.api, a = e.getGridColumns(), l = e.customFilters ?? [], d = a.filter((c) => c.headerFilter && c.lookupKey).map((c) => c.lookupKey), s = Array.from(/* @__PURE__ */ new Set([...e.combos ?? [], ...d])).join(","), u = e.height ?? 620, h = [5, 10, 20, 50, 100], f = Object.fromEntries(l.map((c) => [c.field, c.defaultValue ?? ""])), x = ye(), b = Ge(), v = j(), { list: m, deleteOne: y } = we(e), g = () => x.invalidateQueries({ queryKey: [o] }), F = (t ?? `/${o}`).replace(/\/+$/, ""), z = i ?? ((c) => b(`${F}/${c.id}`)), M = r ?? (() => b(`${F}/new`)), C = e.editable, A = e.deletable ?? e.editable, [R, L] = k(f), [ae, le] = k({ items: [] }), [se, U] = k(0), [de, Je] = k(e.limit ?? 50), [O, ce] = k(null), [et, Fe] = k(!1), tt = async () => {
+    if (O) {
+      Fe(!0);
       try {
-        await g(t, P.id), p.success(`${e.title} deleted`), ne(null), v();
-      } catch (u) {
-        p.error(u);
+        await y(o, O.id), v.success(`${e.title} deleted`), ce(null), g();
+      } catch (c) {
+        v.error(c);
       } finally {
-        be(!1);
+        Fe(!1);
       }
     }
-  }, Ke = (u, I) => {
-    w((N) => ({ ...N, [u]: I })), $(0);
-  }, re = i.filter((u) => u.headerFilter && (u.lookupKey || u.type === "boolean")).map((u) => ({
+  }, it = (c, I) => {
+    L((N) => ({ ...N, [c]: I })), U(0);
+  }, ue = a.filter((c) => c.headerFilter && (c.lookupKey || c.type === "boolean")).map((c) => ({
     type: "select",
-    field: u.field,
-    label: u.headerName,
-    __boolean: u.type === "boolean",
-    optionsFromCombo: u.lookupKey || void 0,
-    options: u.type === "boolean" ? [{ value: "true", label: "Yes" }, { value: "false", label: "No" }] : []
-  })), Ge = [...n, ...re], Ue = (u) => {
-    const I = A.items.find((N) => N.field === u);
+    field: c.field,
+    label: c.headerName,
+    __boolean: c.type === "boolean",
+    optionsFromCombo: c.lookupKey || void 0,
+    options: c.type === "boolean" ? [{ value: "true", label: "Yes" }, { value: "false", label: "No" }] : []
+  })), rt = [...l, ...ue], nt = (c) => {
+    const I = ae.items.find((N) => N.field === c);
     return I ? String(I.value) : "";
-  }, He = {
-    ...x,
-    ...Object.fromEntries(re.map((u) => [u.field, Ue(u.field)]))
-  }, Be = (u, I) => {
-    const N = re.find((W) => W.field === u);
-    if (!N) return Ke(u, I);
-    L((W) => {
-      const J = W.items.filter((et) => et.field !== u);
-      return I !== "" && J.push({ field: u, operator: "is", value: N.__boolean ? I === "true" : I }), { items: J };
-    }), $(0);
-  }, ye = (A.items || []).filter((u) => u.value !== void 0 && u.value !== "" || ["isEmpty", "isNotEmpty"].includes(u.operator)).map((u) => {
-    var W;
-    const I = (W = i.find((J) => J.field === u.field)) == null ? void 0 : W.type, N = I === "number" ? "number" : I === "boolean" ? "boolean" : I === "date" ? "date" : "string";
-    return { fieldName: u.field, operator: u.operator, value: u.value, type: N };
-  }), ae = ye.length ? JSON.stringify(ye) : "", { data: V, isLoading: Qe, isFetching: Xe, error: Z } = pe({
-    queryKey: [t, x, ae, F, R],
+  }, ot = {
+    ...R,
+    ...Object.fromEntries(ue.map((c) => [c.field, nt(c.field)]))
+  }, at = (c, I) => {
+    const N = ue.find((q) => q.field === c);
+    if (!N) return it(c, I);
+    le((q) => {
+      const te = q.items.filter((pt) => pt.field !== c);
+      return I !== "" && te.push({ field: c, operator: "is", value: N.__boolean ? I === "true" : I }), { items: te };
+    }), U(0);
+  }, lt = () => {
+    L(f), le({ items: [] }), U(0);
+  }, ke = (ae.items || []).filter((c) => c.value !== void 0 && c.value !== "" || ["isEmpty", "isNotEmpty"].includes(c.operator)).map((c) => {
+    var q;
+    const I = (q = a.find((te) => te.field === c.field)) == null ? void 0 : q.type, N = I === "number" ? "number" : I === "boolean" ? "boolean" : I === "date" ? "date" : "string";
+    return { fieldName: c.field, operator: c.operator, value: c.value, type: N };
+  }), pe = ke.length ? JSON.stringify(ke) : "", { data: E, isLoading: st, isFetching: dt, error: J } = xe({
+    queryKey: [o, R, pe, se, de],
     queryFn: async () => {
-      const u = { page: F + 1, limit: R };
-      return Object.entries(x).forEach(([I, N]) => {
-        N && (u[I] = N);
-      }), ae && (u.filters = ae), o && (u.combos = o), h(t, u);
+      const c = { page: se + 1, limit: de };
+      return Object.entries(R).forEach(([I, N]) => {
+        N && (c[I] = N);
+      }), pe && (c.filters = pe), s && (c.combos = s), m(o, c);
     },
     keepPreviousData: !0
-  }), ve = (V == null ? void 0 : V.data) ?? [], Ze = ((Se = V == null ? void 0 : V.pagination) == null ? void 0 : Se.total) ?? ve.length, xe = (V == null ? void 0 : V.combos) ?? {}, Y = e.rowActions, Ce = (b || y || Y) && {
+  }), Ie = (E == null ? void 0 : E.data) ?? [], Ae = ((Te = E == null ? void 0 : E.pagination) == null ? void 0 : Te.total) ?? Ie.length, De = (E == null ? void 0 : E.combos) ?? {}, ee = e.rowActions, ze = (C || A || ee) && {
     field: "__actions__",
-    headerName: "Actions",
-    width: Y ? 150 : 110,
+    headerName: "",
+    width: ee ? 150 : 96,
     sortable: !1,
     filterable: !1,
     disableColumnMenu: !0,
-    align: "center",
-    headerAlign: "center",
-    renderCell: ({ row: u }) => /* @__PURE__ */ f(z, { direction: "row", spacing: 0.5, children: [
-      Y && /* @__PURE__ */ r(Y, { row: u, onRefresh: v }),
-      b && /* @__PURE__ */ r(oe, { title: "Edit", children: /* @__PURE__ */ r(j, { size: "small", onClick: (I) => {
-        I.stopPropagation(), m(`/${t}/${u.id}`);
-      }, children: /* @__PURE__ */ r(gt, { fontSize: "small" }) }) }),
-      y && /* @__PURE__ */ r(oe, { title: "Delete", children: /* @__PURE__ */ r(j, { size: "small", color: "error", onClick: (I) => {
-        I.stopPropagation(), ne(u);
-      }, children: /* @__PURE__ */ r(bt, { fontSize: "small" }) }) })
-    ] })
-  }, Ye = (u) => u.headerFilter === !1 ? { ...u, filterable: !1 } : u.headerFilter && u.lookupKey ? { ...u, type: "singleSelect", valueOptions: (xe[u.lookupKey] || []).map((I) => I.value) } : u, we = i.map(Ye), Je = Ce ? [...we, Ce] : we;
-  return /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ r(
-      Rt,
+    align: "right",
+    headerAlign: "right",
+    renderCell: ({ row: c }) => (
+      // Model-supplied buttons come first — they are the row's primary verb, with
+      // edit/delete as the generic fallbacks.
+      /* @__PURE__ */ p(D, { direction: "row", spacing: 0.25, className: "rowActions", justifyContent: "flex-end", sx: { width: "100%" }, children: [
+        ee && /* @__PURE__ */ n(ee, { row: c, onRefresh: g }),
+        C && /* @__PURE__ */ n(he, { title: "Edit", children: /* @__PURE__ */ n(V, { size: "small", onClick: (I) => {
+          I.stopPropagation(), z(c);
+        }, children: /* @__PURE__ */ n(Dt, { sx: { fontSize: 17 } }) }) }),
+        A && /* @__PURE__ */ n(he, { title: "Delete", children: /* @__PURE__ */ n(V, { size: "small", color: "error", onClick: (I) => {
+          I.stopPropagation(), ce(c);
+        }, children: /* @__PURE__ */ n(zt, { sx: { fontSize: 17 } }) }) })
+      ] })
+    )
+  }, ct = (c) => c.headerFilter === !1 ? { ...c, filterable: !1 } : c.headerFilter && c.lookupKey ? { ...c, type: "singleSelect", valueOptions: (De[c.lookupKey] || []).map((I) => I.value) } : c, Me = a.map(ct), ut = ze ? [...Me, ze] : Me;
+  return /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ n(
+      Ut,
       {
         title: e.title,
         subtitle: e.subtitle,
-        action: (e.gridActions || e.creatable) && /* @__PURE__ */ f(z, { direction: "row", spacing: 1, children: [
-          e.gridActions && /* @__PURE__ */ r(e.gridActions, { onRefresh: v }),
-          e.creatable && /* @__PURE__ */ f(D, { variant: "contained", startIcon: /* @__PURE__ */ r(ft, {}), onClick: () => m(`/${t}/new`), children: [
+        action: (e.gridActions || e.creatable) && /* @__PURE__ */ p(D, { direction: "row", spacing: 1, children: [
+          e.gridActions && /* @__PURE__ */ n(e.gridActions, { onRefresh: g }),
+          e.creatable && /* @__PURE__ */ p(T, { variant: "contained", startIcon: /* @__PURE__ */ n(It, { sx: { fontSize: 18 } }), onClick: M, children: [
             "New ",
             e.title
           ] })
         ] })
       }
     ),
-    Z && /* @__PURE__ */ r(C, { sx: { mb: 2, color: "error.main", fontSize: 14 }, children: (Z == null ? void 0 : Z.message) || "Failed to load data." }),
-    /* @__PURE__ */ r(Nt, { filters: Ge, filterValues: He, onFilterChange: Be, combos: xe }),
-    /* @__PURE__ */ r(
-      ut,
-      {
-        rows: ve,
-        columns: Je,
-        loading: Qe || Xe,
-        getRowId: (u) => u.id,
-        rowCount: Ze,
-        paginationMode: "server",
-        paginationModel: { page: F, pageSize: R },
-        pageSizeOptions: c,
-        onPaginationModelChange: (u) => {
-          $(u.page), U(u.pageSize);
-        },
-        disableRowSelectionOnClick: !0,
-        filterMode: "server",
-        filterModel: A,
-        onFilterModelChange: (u) => {
-          L(u), $(0);
-        },
-        slots: { footer: _t },
-        slotProps: { footer: { onRefresh: v } },
-        onRowDoubleClick: ({ row: u }) => m(`/${t}/${u.id}`),
-        sx: {
-          height: l,
-          bgcolor: "background.paper",
-          borderRadius: 2,
-          "& .MuiDataGrid-row": { cursor: "pointer" }
+    J && /* @__PURE__ */ n(re, { sx: (c) => ({
+      mb: 2,
+      px: 2,
+      py: 1.25,
+      borderRadius: 2,
+      fontSize: 14,
+      color: "error.main",
+      bgcolor: P(c.palette.error.main, 0.08),
+      border: "1px solid",
+      borderColor: P(c.palette.error.main, 0.2)
+    }), children: (J == null ? void 0 : J.message) || "Failed to load data." }),
+    /* @__PURE__ */ p(re, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", overflow: "hidden" }, children: [
+      /* @__PURE__ */ n(
+        Ht,
+        {
+          filters: rt,
+          filterValues: ot,
+          onFilterChange: at,
+          onClear: lt,
+          combos: De
         }
-      }
-    ),
-    /* @__PURE__ */ r(
-      Et,
+      ),
+      /* @__PURE__ */ n(
+        wt,
+        {
+          rows: Ie,
+          columns: ut,
+          loading: st || dt,
+          getRowId: (c) => c.id,
+          rowCount: Ae,
+          rowHeight: 52,
+          columnHeaderHeight: 44,
+          paginationMode: "server",
+          paginationModel: { page: se, pageSize: de },
+          pageSizeOptions: h,
+          onPaginationModelChange: (c) => {
+            U(c.page), Je(c.pageSize);
+          },
+          disableRowSelectionOnClick: !0,
+          disableColumnSelector: !0,
+          disableDensitySelector: !0,
+          filterMode: "server",
+          filterModel: ae,
+          onFilterModelChange: (c) => {
+            le(c), U(0);
+          },
+          slots: {
+            footer: Jt,
+            loadingOverlay: ei,
+            noRowsOverlay: () => /* @__PURE__ */ n(Xt, { message: `No ${e.title.toLowerCase()}s found`, hint: "Try clearing the filters, or create one." })
+          },
+          slotProps: { footer: { onRefresh: g, rowCount: Ae, label: e.title.toLowerCase() } },
+          onRowDoubleClick: ({ row: c }) => z(c),
+          sx: (c) => ({
+            height: u,
+            border: 0,
+            "--DataGrid-overlayHeight": "240px",
+            "& .MuiDataGrid-columnHeaders": { borderBottom: "1px solid", borderColor: "divider" },
+            "& .MuiDataGrid-columnHeader": {
+              bgcolor: c.palette.mode === "dark" ? P(c.palette.common.white, 0.02) : P(c.palette.text.primary, 0.015)
+            },
+            "& .MuiDataGrid-columnHeaderTitle": {
+              fontSize: 11.5,
+              fontWeight: 700,
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+              color: c.palette.text.secondary
+            },
+            "& .MuiDataGrid-columnSeparator": { display: "none" },
+            "& .MuiDataGrid-cell": { fontSize: 14, borderColor: "divider" },
+            "& .MuiDataGrid-cell:focus, & .MuiDataGrid-cell:focus-within": { outline: "none" },
+            "& .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within": { outline: "none" },
+            "& .MuiDataGrid-row": { cursor: "pointer" },
+            "& .MuiDataGrid-row:hover": { bgcolor: P(c.palette.primary.main, 0.045) },
+            // Row actions stay reachable on touch but recede until the row is hovered.
+            "& .rowActions": { opacity: 0.45, transition: "opacity .15s" },
+            "& .MuiDataGrid-row:hover .rowActions": { opacity: 1 },
+            "& .MuiDataGrid-footerContainer": { minHeight: 48 },
+            "& .MuiDataGrid-overlayWrapperInner": { display: "grid", placeItems: "center" },
+            "& .MuiTablePagination-root": { fontSize: 13 }
+          })
+        }
+      )
+    ] }),
+    /* @__PURE__ */ n(
+      Yt,
       {
-        open: !!P,
+        open: !!O,
         title: `Delete ${e.title}`,
-        message: `Delete "${(P == null ? void 0 : P.title) || (P == null ? void 0 : P.name) || (P == null ? void 0 : P.id)}"? This cannot be undone.`,
+        message: `Delete "${(O == null ? void 0 : O.title) || (O == null ? void 0 : O.name) || (O == null ? void 0 : O.id)}"? This cannot be undone.`,
         confirmLabel: "Delete",
         danger: !0,
-        loading: We,
-        onClose: () => ne(null),
-        onConfirm: qe
+        loading: et,
+        onClose: () => ce(null),
+        onConfirm: tt
       }
     )
   ] });
 }
-function Ot({ col: e, value: t, recordId: i, readOnly: n = !1 }) {
-  const a = _(), o = e.itemModel, [l, c] = k(Array.isArray(t) ? t : []), [s, d] = k(null), [m, p] = k(null), [h, g] = k(null), v = e.formLabel ?? e.headerName ?? e.field, b = o.title.toLowerCase();
-  if (H(() => {
-    c(Array.isArray(t) ? t : []);
+function ti({ col: e, value: t, recordId: i, readOnly: r = !1 }) {
+  const o = j(), a = e.itemModel, [l, d] = k(Array.isArray(t) ? t : []), [s, u] = k(null), [h, f] = k(null), [x, b] = k(null), v = e.formLabel ?? e.headerName ?? e.field, m = a.title.toLowerCase();
+  if (Q(() => {
+    d(Array.isArray(t) ? t : []);
   }, [t]), !i)
-    return /* @__PURE__ */ f(S, { variant: "caption", color: "text.secondary", children: [
+    return /* @__PURE__ */ p(S, { variant: "caption", color: "text.secondary", children: [
       v,
       ": save the record first to manage ",
-      b,
+      m,
       "s."
     ] });
-  const y = (F, $) => {
-    c((R) => $ === "add" ? [...R, F] : R.map((U) => U.id === F.id ? { ...U, ...F } : U)), d(null);
-  }, x = async (F) => {
-    if (window.confirm(`Remove ${F.name || "this " + b}?`)) {
-      g(F.id);
+  const y = (C, A) => {
+    d((R) => A === "add" ? [...R, C] : R.map((L) => L.id === C.id ? { ...L, ...C } : L)), u(null);
+  }, g = async (C) => {
+    if (window.confirm(`Remove ${C.name || "this " + m}?`)) {
+      b(C.id);
       try {
-        await e.onDelete(F.id, i), c(($) => $.filter((R) => R.id !== F.id));
-      } catch ($) {
-        a.error($);
+        await e.onDelete(C.id, i), d((A) => A.filter((R) => R.id !== C.id));
+      } catch (A) {
+        o.error(A);
       } finally {
-        g(null);
+        b(null);
       }
     }
-  }, w = e.renderCard || jt, A = e.renderDetail, L = !!A;
-  return /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ f(z, { direction: "row", justifyContent: "space-between", alignItems: "center", sx: { mb: 1 }, children: [
-      /* @__PURE__ */ f(S, { variant: "subtitle2", children: [
+  }, F = e.renderCard || ii, z = e.renderDetail, M = !!z;
+  return /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ p(D, { direction: "row", justifyContent: "space-between", alignItems: "center", sx: { mb: 1 }, children: [
+      /* @__PURE__ */ p(S, { variant: "subtitle2", children: [
         v,
         " (",
         l.length,
         ")"
       ] }),
-      !n && /* @__PURE__ */ f(D, { size: "small", startIcon: /* @__PURE__ */ r(vt, {}), onClick: () => d({ mode: "add", item: null }), children: [
+      !r && /* @__PURE__ */ p(T, { size: "small", startIcon: /* @__PURE__ */ n($t, {}), onClick: () => u({ mode: "add", item: null }), children: [
         "Add ",
-        b
+        m
       ] })
     ] }),
-    l.length === 0 && /* @__PURE__ */ f(S, { variant: "body2", color: "text.secondary", children: [
+    l.length === 0 && /* @__PURE__ */ p(S, { variant: "body2", color: "text.secondary", children: [
       "No ",
-      b,
+      m,
       "s yet."
     ] }),
-    /* @__PURE__ */ r(q, { container: !0, spacing: 1.5, children: l.map((F) => /* @__PURE__ */ r(q, { item: !0, xs: e.cardXs ?? 12, sm: e.cardSm ?? 6, children: /* @__PURE__ */ r(
-      ot,
+    /* @__PURE__ */ n(K, { container: !0, spacing: 1.5, children: l.map((C) => /* @__PURE__ */ n(K, { item: !0, xs: e.cardXs ?? 12, sm: e.cardSm ?? 6, children: /* @__PURE__ */ n(
+      yt,
       {
         variant: "outlined",
-        onClick: L ? () => p(F) : void 0,
-        sx: L ? { cursor: "pointer", transition: "box-shadow .15s", "&:hover": { boxShadow: 3 } } : void 0,
-        children: /* @__PURE__ */ r(lt, { sx: { pb: 1, "&:last-child": { pb: 1 } }, children: /* @__PURE__ */ f(z, { direction: "row", justifyContent: "space-between", alignItems: "flex-start", children: [
-          w(F),
-          !n && /* @__PURE__ */ f(z, { direction: "row", children: [
-            /* @__PURE__ */ r(j, { size: "small", onClick: ($) => {
-              $.stopPropagation(), d({ mode: "edit", item: F });
-            }, children: /* @__PURE__ */ r(xt, { fontSize: "small" }) }),
-            /* @__PURE__ */ r(j, { size: "small", color: "error", disabled: h === F.id, onClick: ($) => {
-              $.stopPropagation(), x(F);
-            }, children: h === F.id ? /* @__PURE__ */ r(M, { size: 16 }) : /* @__PURE__ */ r(Ve, { fontSize: "small" }) })
+        onClick: M ? () => f(C) : void 0,
+        sx: M ? { cursor: "pointer", transition: "box-shadow .15s", "&:hover": { boxShadow: 3 } } : void 0,
+        children: /* @__PURE__ */ n(xt, { sx: { pb: 1, "&:last-child": { pb: 1 } }, children: /* @__PURE__ */ p(D, { direction: "row", justifyContent: "space-between", alignItems: "flex-start", children: [
+          F(C),
+          !r && /* @__PURE__ */ p(D, { direction: "row", children: [
+            /* @__PURE__ */ n(V, { size: "small", onClick: (A) => {
+              A.stopPropagation(), u({ mode: "edit", item: C });
+            }, children: /* @__PURE__ */ n(Pt, { fontSize: "small" }) }),
+            /* @__PURE__ */ n(V, { size: "small", color: "error", disabled: x === C.id, onClick: (A) => {
+              A.stopPropagation(), g(C);
+            }, children: x === C.id ? /* @__PURE__ */ n(W, { size: 16 }) : /* @__PURE__ */ n(Be, { fontSize: "small" }) })
           ] })
         ] }) })
       }
-    ) }, F.id)) }),
-    !n && s && /* @__PURE__ */ r(Wt, { model: o, mode: s.mode, item: s.item, parentId: i, onClose: () => d(null), onSaved: y }),
-    m && /* @__PURE__ */ f(B, { open: !0, onClose: () => p(null), maxWidth: "sm", fullWidth: !0, children: [
-      /* @__PURE__ */ r(ie, { children: m.name || `${o.title} #${m.id}` }),
-      /* @__PURE__ */ r(Q, { dividers: !0, children: A(m) }),
-      /* @__PURE__ */ r(X, { sx: { px: 3, pb: 2 }, children: /* @__PURE__ */ r(D, { onClick: () => p(null), children: "Close" }) })
+    ) }, C.id)) }),
+    !r && s && /* @__PURE__ */ n(ri, { model: a, mode: s.mode, item: s.item, parentId: i, onClose: () => u(null), onSaved: y }),
+    h && /* @__PURE__ */ p(X, { open: !0, onClose: () => f(null), maxWidth: "sm", fullWidth: !0, children: [
+      /* @__PURE__ */ n(oe, { children: h.name || `${a.title} #${h.id}` }),
+      /* @__PURE__ */ n(Z, { dividers: !0, children: z(h) }),
+      /* @__PURE__ */ n(Y, { sx: { px: 3, pb: 2 }, children: /* @__PURE__ */ n(T, { onClick: () => f(null), children: "Close" }) })
     ] })
   ] });
 }
-function jt(e) {
+function ii(e) {
   const t = [e.type, e.breed, e.age != null ? `${e.age} yr` : null, e.gender].filter(Boolean).join(" · ");
-  return /* @__PURE__ */ f(z, { direction: "row", spacing: 1.5, alignItems: "center", children: [
-    /* @__PURE__ */ r(De, { src: e.photoUrl || void 0, sx: { width: 40, height: 40 }, children: (e.name || "?").charAt(0) }),
-    /* @__PURE__ */ f(C, { children: [
-      /* @__PURE__ */ r(S, { variant: "body2", fontWeight: 600, children: e.name || `#${e.id}` }),
-      t && /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", children: t })
+  return /* @__PURE__ */ p(D, { direction: "row", spacing: 1.5, alignItems: "center", children: [
+    /* @__PURE__ */ n(Ne, { src: e.photoUrl || void 0, sx: { width: 40, height: 40 }, children: (e.name || "?").charAt(0) }),
+    /* @__PURE__ */ p(w, { children: [
+      /* @__PURE__ */ n(S, { variant: "body2", fontWeight: 600, children: e.name || `#${e.id}` }),
+      t && /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", children: t })
     ] })
   ] });
 }
-function Wt({ model: e, mode: t, item: i, parentId: n, onClose: a, onSaved: o }) {
-  const l = _(), c = t === "add", s = me({
+function ri({ model: e, mode: t, item: i, parentId: r, onClose: o, onSaved: a }) {
+  const l = j(), d = t === "add", s = ve({
     initialValues: e.getDefaultValues(i ?? {}),
     enableReinitialize: !0,
     validationSchema: e.getValidationSchema(),
     validateOnChange: !1,
-    onSubmit: async (d, { setSubmitting: m }) => {
+    onSubmit: async (u, { setSubmitting: h }) => {
       try {
-        const p = await e.save(e.serialize(d), { isNew: c, parentId: n });
-        o((p == null ? void 0 : p.data) ?? p, t);
-      } catch (p) {
-        l.error(p);
+        const f = await e.save(e.serialize(u), { isNew: d, parentId: r });
+        a((f == null ? void 0 : f.data) ?? f, t);
+      } catch (f) {
+        l.error(f);
       } finally {
-        m(!1);
+        h(!1);
       }
     }
   });
-  return /* @__PURE__ */ f(B, { open: !0, onClose: a, maxWidth: "sm", fullWidth: !0, children: [
-    /* @__PURE__ */ r(ie, { children: c ? `Add ${e.title.toLowerCase()}` : `Edit ${e.title.toLowerCase()}` }),
-    /* @__PURE__ */ r(Q, { dividers: !0, children: /* @__PURE__ */ r(
-      ge,
+  return /* @__PURE__ */ p(X, { open: !0, onClose: o, maxWidth: "sm", fullWidth: !0, children: [
+    /* @__PURE__ */ n(oe, { children: d ? `Add ${e.title.toLowerCase()}` : `Edit ${e.title.toLowerCase()}` }),
+    /* @__PURE__ */ n(Z, { dividers: !0, children: /* @__PURE__ */ n(
+      Se,
       {
+        bare: !0,
         model: e,
         values: s.values,
         errors: s.errors,
         touched: s.touched,
         showAllErrors: s.submitCount > 0,
-        onChange: (d, m) => s.setFieldValue(d, m),
-        onBlur: (d) => s.setFieldTouched(d, !0)
+        onChange: (u, h) => s.setFieldValue(u, h),
+        onBlur: (u) => s.setFieldTouched(u, !0)
       }
     ) }),
-    /* @__PURE__ */ f(X, { sx: { px: 3, pb: 2 }, children: [
-      /* @__PURE__ */ r(D, { onClick: a, disabled: s.isSubmitting, children: "Cancel" }),
-      /* @__PURE__ */ r(D, { variant: "contained", onClick: s.submitForm, disabled: s.isSubmitting, children: s.isSubmitting ? /* @__PURE__ */ r(M, { size: 18 }) : "Save" })
+    /* @__PURE__ */ p(Y, { sx: { px: 3, pb: 2.5, gap: 1 }, children: [
+      /* @__PURE__ */ n(T, { onClick: o, disabled: s.isSubmitting, color: "inherit", sx: { color: "text.secondary" }, children: "Cancel" }),
+      /* @__PURE__ */ n(T, { variant: "contained", onClick: s.submitForm, disabled: s.isSubmitting, sx: { minWidth: 88 }, children: s.isSubmitting ? /* @__PURE__ */ n(W, { size: 18, color: "inherit" }) : "Save" })
     ] })
   ] });
 }
-function qt({ col: e, value: t, onChange: i, label: n, disabled: a, height: o = 160 }) {
-  const l = _(), c = At(), [s, d] = k(!1), m = async (p) => {
-    var g, v;
-    const h = (g = p.target.files) == null ? void 0 : g[0];
-    if (p.target.value = "", !!h) {
-      d(!0);
+function ni({ col: e, value: t, onChange: i, label: r, disabled: o, height: a = 160 }) {
+  const l = j(), d = Et(), [s, u] = k(!1), h = async (f) => {
+    var b, v;
+    const x = (b = f.target.files) == null ? void 0 : b[0];
+    if (f.target.value = "", !!x) {
+      u(!0);
       try {
-        const b = new FormData();
-        b.append((e == null ? void 0 : e.uploadField) ?? "photo", h);
-        const y = await c(b, e), x = ((v = y == null ? void 0 : y.data) == null ? void 0 : v.url) || (y == null ? void 0 : y.url) || (typeof y == "string" ? y : null);
-        if (!x) throw new Error("Upload failed");
-        i(x), l.success("Image uploaded");
-      } catch (b) {
-        l.error(b);
+        const m = new FormData();
+        m.append((e == null ? void 0 : e.uploadField) ?? "photo", x);
+        const y = await d(m, e), g = ((v = y == null ? void 0 : y.data) == null ? void 0 : v.url) || (y == null ? void 0 : y.url) || (typeof y == "string" ? y : null);
+        if (!g) throw new Error("Upload failed");
+        i(g), l.success("Image uploaded");
+      } catch (m) {
+        l.error(m);
       } finally {
-        d(!1);
+        u(!1);
       }
     }
   };
-  return /* @__PURE__ */ f(C, { children: [
-    n && /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 0.5 }, children: n }),
-    t ? /* @__PURE__ */ f(C, { sx: { position: "relative", display: "inline-block", maxWidth: "100%" }, children: [
-      /* @__PURE__ */ r(
-        C,
+  return /* @__PURE__ */ p(w, { children: [
+    r && /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 0.5 }, children: r }),
+    t ? /* @__PURE__ */ p(w, { sx: { position: "relative", display: "inline-block", maxWidth: "100%" }, children: [
+      /* @__PURE__ */ n(
+        w,
         {
           component: "img",
           src: t,
           alt: "",
-          sx: { maxWidth: "100%", maxHeight: o, borderRadius: 1.5, display: "block", objectFit: "cover", border: "1px solid", borderColor: "divider" }
+          sx: { maxWidth: "100%", maxHeight: a, borderRadius: 1.5, display: "block", objectFit: "cover", border: "1px solid", borderColor: "divider" }
         }
       ),
-      !a && /* @__PURE__ */ r(
-        j,
+      !o && /* @__PURE__ */ n(
+        V,
         {
           size: "small",
           onClick: () => i(""),
           sx: { position: "absolute", top: 4, right: 4, bgcolor: "rgba(0,0,0,0.55)", color: "#fff", "&:hover": { bgcolor: "rgba(0,0,0,0.75)" } },
-          children: /* @__PURE__ */ r(Ve, { fontSize: "small" })
+          children: /* @__PURE__ */ n(Be, { fontSize: "small" })
         }
       )
-    ] }) : /* @__PURE__ */ f(
-      D,
+    ] }) : /* @__PURE__ */ p(
+      T,
       {
         component: "label",
         variant: "outlined",
-        startIcon: s ? /* @__PURE__ */ r(M, { size: 16 }) : /* @__PURE__ */ r(Ct, {}),
-        disabled: a || s,
+        startIcon: s ? /* @__PURE__ */ n(W, { size: 16 }) : /* @__PURE__ */ n(Rt, {}),
+        disabled: o || s,
         sx: { textTransform: "none" },
         children: [
           s ? "Uploading…" : "Upload image",
-          /* @__PURE__ */ r("input", { hidden: !0, type: "file", accept: "image/*", onChange: m, disabled: a })
+          /* @__PURE__ */ n("input", { hidden: !0, type: "file", accept: "image/*", onChange: h, disabled: o })
         ]
       }
     ),
-    t && !a && /* @__PURE__ */ r(z, { direction: "row", sx: { mt: 0.5 }, children: /* @__PURE__ */ f(D, { component: "label", size: "small", sx: { textTransform: "none" }, disabled: s, children: [
+    t && !o && /* @__PURE__ */ n(D, { direction: "row", sx: { mt: 0.5 }, children: /* @__PURE__ */ p(T, { component: "label", size: "small", sx: { textTransform: "none" }, disabled: s, children: [
       "Replace",
-      /* @__PURE__ */ r("input", { hidden: !0, type: "file", accept: "image/*", onChange: m, disabled: a })
+      /* @__PURE__ */ n("input", { hidden: !0, type: "file", accept: "image/*", onChange: h, disabled: o })
     ] }) })
   ] });
 }
-async function Kt(e, t) {
-  const i = await new Promise((l, c) => {
+async function oi(e, t) {
+  const i = await new Promise((l, d) => {
     const s = new Image();
-    s.crossOrigin = "anonymous", s.onload = () => l(s), s.onerror = c, s.src = e;
-  }), n = document.createElement("canvas");
-  n.width = Math.round(t.width), n.height = Math.round(t.height), n.getContext("2d").drawImage(
+    s.crossOrigin = "anonymous", s.onload = () => l(s), s.onerror = d, s.src = e;
+  }), r = document.createElement("canvas");
+  r.width = Math.round(t.width), r.height = Math.round(t.height), r.getContext("2d").drawImage(
     i,
     t.x,
     t.y,
@@ -846,53 +986,53 @@ async function Kt(e, t) {
     t.width,
     t.height
   );
-  const o = await new Promise((l) => n.toBlob(l, "image/jpeg", 0.9));
-  return new File([o], "upload.jpg", { type: "image/jpeg" });
+  const a = await new Promise((l) => r.toBlob(l, "image/jpeg", 0.9));
+  return new File([a], "upload.jpg", { type: "image/jpeg" });
 }
-function Gt({ src: e, aspect: t = 1, onCancel: i, onCropped: n }) {
-  const [a, o] = k({ x: 0, y: 0 }), [l, c] = k(1), [s, d] = k(null), [m, p] = k(!1), h = $e((v, b) => d(b), []);
-  return /* @__PURE__ */ f(B, { open: !0, onClose: m ? void 0 : i, maxWidth: "sm", fullWidth: !0, children: [
-    /* @__PURE__ */ f(Q, { sx: { p: 0 }, children: [
-      /* @__PURE__ */ r(C, { sx: { position: "relative", width: "100%", height: 380, bgcolor: "#111" }, children: /* @__PURE__ */ r(
-        kt,
+function ai({ src: e, aspect: t = 1, onCancel: i, onCropped: r }) {
+  const [o, a] = k({ x: 0, y: 0 }), [l, d] = k(1), [s, u] = k(null), [h, f] = k(!1), x = Le((v, m) => u(m), []);
+  return /* @__PURE__ */ p(X, { open: !0, onClose: h ? void 0 : i, maxWidth: "sm", fullWidth: !0, children: [
+    /* @__PURE__ */ p(Z, { sx: { p: 0 }, children: [
+      /* @__PURE__ */ n(w, { sx: { position: "relative", width: "100%", height: 380, bgcolor: "#111" }, children: /* @__PURE__ */ n(
+        Ot,
         {
           image: e,
-          crop: a,
+          crop: o,
           zoom: l,
           aspect: t,
-          onCropChange: o,
-          onZoomChange: c,
-          onCropComplete: h,
+          onCropChange: a,
+          onZoomChange: d,
+          onCropComplete: x,
           objectFit: "contain"
         }
       ) }),
-      /* @__PURE__ */ f(z, { direction: "row", spacing: 2, alignItems: "center", sx: { px: 3, py: 2 }, children: [
-        /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", children: "Zoom" }),
-        /* @__PURE__ */ r(st, { min: 1, max: 3, step: 0.05, value: l, onChange: (v, b) => c(b) })
+      /* @__PURE__ */ p(D, { direction: "row", spacing: 2, alignItems: "center", sx: { px: 3, py: 2 }, children: [
+        /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", children: "Zoom" }),
+        /* @__PURE__ */ n(vt, { min: 1, max: 3, step: 0.05, value: l, onChange: (v, m) => d(m) })
       ] })
     ] }),
-    /* @__PURE__ */ f(X, { sx: { px: 3, pb: 2 }, children: [
-      /* @__PURE__ */ r(D, { onClick: i, disabled: m, children: "Cancel" }),
-      /* @__PURE__ */ r(D, { variant: "contained", onClick: async () => {
+    /* @__PURE__ */ p(Y, { sx: { px: 3, pb: 2 }, children: [
+      /* @__PURE__ */ n(T, { onClick: i, disabled: h, children: "Cancel" }),
+      /* @__PURE__ */ n(T, { variant: "contained", onClick: async () => {
         if (s) {
-          p(!0);
+          f(!0);
           try {
-            n(await Kt(e, s));
+            r(await oi(e, s));
           } finally {
-            p(!1);
+            f(!1);
           }
         }
-      }, disabled: m || !s, children: m ? /* @__PURE__ */ r(M, { size: 20 }) : "Crop & upload" })
+      }, disabled: h || !s, children: h ? /* @__PURE__ */ n(W, { size: 20 }) : "Crop & upload" })
     ] })
   ] });
 }
-const Ut = { email: "email", number: "number", date: "date", datetime: "datetime-local" }, Ht = /* @__PURE__ */ new Set(["date", "datetime"]);
-function Bt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o }) {
-  const l = _(), [c, s] = k(!1), [d, m] = k(null), p = e.imageVariant || "avatar", h = e.aspect ?? (p === "cover" ? 16 / 6 : 1), g = (x) => {
-    var A;
-    const w = (A = x.target.files) == null ? void 0 : A[0];
-    if (x.target.value = "", !!w) {
-      if (!a) {
+const li = { email: "email", number: "number", date: "date", datetime: "datetime-local" }, si = /* @__PURE__ */ new Set(["date", "datetime"]);
+function di({ col: e, value: t, label: i, disabled: r, recordId: o, onChange: a }) {
+  const l = j(), [d, s] = k(!1), [u, h] = k(null), f = e.imageVariant || "avatar", x = e.aspect ?? (f === "cover" ? 16 / 6 : 1), b = (g) => {
+    var z;
+    const F = (z = g.target.files) == null ? void 0 : z[0];
+    if (g.target.value = "", !!F) {
+      if (!o) {
         l.error("Save the record first, then upload a photo.");
         return;
       }
@@ -900,22 +1040,22 @@ function Bt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o 
         l.error("No upload handler configured.");
         return;
       }
-      m(URL.createObjectURL(w));
+      h(URL.createObjectURL(F));
     }
-  }, v = async (x) => {
-    m(null), s(!0);
+  }, v = async (g) => {
+    h(null), s(!0);
     try {
-      const w = await e.upload(x, a);
-      o(e.field, w), l.success("Photo uploaded");
-    } catch (w) {
-      l.error(w);
+      const F = await e.upload(g, o);
+      a(e.field, F), l.success("Photo uploaded");
+    } catch (F) {
+      l.error(F);
     } finally {
       s(!1);
     }
-  }, b = /* @__PURE__ */ r("input", { hidden: !0, type: "file", accept: "image/*", disabled: n, onChange: g }), y = d && /* @__PURE__ */ r(Gt, { src: d, aspect: h, onCancel: () => m(null), onCropped: v });
-  return p === "cover" ? /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 1 }, children: i }),
-    /* @__PURE__ */ f(C, { component: "label", sx: {
+  }, m = /* @__PURE__ */ n("input", { hidden: !0, type: "file", accept: "image/*", disabled: r, onChange: b }), y = u && /* @__PURE__ */ n(ai, { src: u, aspect: x, onCancel: () => h(null), onCropped: v });
+  return f === "cover" ? /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 1 }, children: i }),
+    /* @__PURE__ */ p(w, { component: "label", sx: {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -927,32 +1067,32 @@ function Bt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o 
       overflow: "hidden",
       position: "relative",
       bgcolor: "action.hover",
-      cursor: n ? "default" : "pointer",
+      cursor: r ? "default" : "pointer",
       backgroundImage: t ? `url(${t})` : "none",
       backgroundSize: "cover",
       backgroundPosition: "center",
       transition: "border-color .15s",
-      "&:hover": { borderColor: n ? "divider" : "primary.main" }
+      "&:hover": { borderColor: r ? "divider" : "primary.main" }
     }, children: [
-      c ? /* @__PURE__ */ r(M, { size: 22 }) : !t && /* @__PURE__ */ f(z, { alignItems: "center", spacing: 0.5, sx: { color: "text.disabled" }, children: [
-        /* @__PURE__ */ r(le, {}),
-        /* @__PURE__ */ r(S, { variant: "caption", children: "Upload cover" })
+      d ? /* @__PURE__ */ n(W, { size: 22 }) : !t && /* @__PURE__ */ p(D, { alignItems: "center", spacing: 0.5, sx: { color: "text.disabled" }, children: [
+        /* @__PURE__ */ n(me, {}),
+        /* @__PURE__ */ n(S, { variant: "caption", children: "Upload cover" })
       ] }),
-      b
+      m
     ] }),
     y
-  ] }) : /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 1 }, children: i }),
-    /* @__PURE__ */ f(C, { component: "label", sx: { display: "inline-flex", position: "relative", cursor: n ? "default" : "pointer" }, children: [
-      /* @__PURE__ */ r(
-        De,
+  ] }) : /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 1 }, children: i }),
+    /* @__PURE__ */ p(w, { component: "label", sx: { display: "inline-flex", position: "relative", cursor: r ? "default" : "pointer" }, children: [
+      /* @__PURE__ */ n(
+        Ne,
         {
           src: t || void 0,
           variant: "rounded",
           sx: { width: 96, height: 96, bgcolor: "action.hover", color: "text.disabled", border: "1px solid", borderColor: "divider" }
         }
       ),
-      !n && /* @__PURE__ */ r(C, { sx: {
+      !r && /* @__PURE__ */ n(w, { sx: {
         position: "absolute",
         right: -6,
         bottom: -6,
@@ -964,17 +1104,17 @@ function Bt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o 
         display: "grid",
         placeItems: "center",
         border: "2px solid #fff"
-      }, children: c ? /* @__PURE__ */ r(M, { size: 14 }) : /* @__PURE__ */ r(le, { sx: { fontSize: 16 } }) }),
-      b
+      }, children: d ? /* @__PURE__ */ n(W, { size: 14 }) : /* @__PURE__ */ n(me, { sx: { fontSize: 16 } }) }),
+      m
     ] }),
     y
   ] });
 }
-function Qt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o }) {
-  const l = _(), [c, s] = k(!1), d = Array.isArray(t) ? t : [], m = async (h) => {
-    const g = Array.from(h.target.files || []);
-    if (h.target.value = "", !g.length) return;
-    if (!a) {
+function ci({ col: e, value: t, label: i, disabled: r, recordId: o, onChange: a }) {
+  const l = j(), [d, s] = k(!1), u = Array.isArray(t) ? t : [], h = async (x) => {
+    const b = Array.from(x.target.files || []);
+    if (x.target.value = "", !b.length) return;
+    if (!o) {
       l.error("Save the record first, then add photos.");
       return;
     }
@@ -984,49 +1124,49 @@ function Qt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o 
     }
     s(!0);
     const v = [];
-    let b = 0;
-    for (const y of g)
+    let m = 0;
+    for (const y of b)
       try {
-        const x = await e.upload(y, a);
-        v.push({ id: (x == null ? void 0 : x.id) ?? `tmp-${v.length}-${Date.now()}`, imageUrl: (x == null ? void 0 : x.url) ?? x });
+        const g = await e.upload(y, o);
+        v.push({ id: (g == null ? void 0 : g.id) ?? `tmp-${v.length}-${Date.now()}`, imageUrl: (g == null ? void 0 : g.url) ?? g });
       } catch {
-        b += 1;
+        m += 1;
       }
-    s(!1), v.length && o(e.field, [...d, ...v]), b ? l.error(`${v.length} of ${g.length} uploaded, ${b} failed`) : l.success(g.length > 1 ? `${v.length} photos uploaded` : "Photo uploaded");
-  }, p = async (h) => {
+    s(!1), v.length && a(e.field, [...u, ...v]), m ? l.error(`${v.length} of ${b.length} uploaded, ${m} failed`) : l.success(b.length > 1 ? `${v.length} photos uploaded` : "Photo uploaded");
+  }, f = async (x) => {
     if (e.onDelete)
       try {
-        await e.onDelete(h.id, a), o(e.field, d.filter((g) => g.id !== h.id)), l.success("Photo removed");
-      } catch (g) {
-        l.error(g);
+        await e.onDelete(x.id, o), a(e.field, u.filter((b) => b.id !== x.id)), l.success("Photo removed");
+      } catch (b) {
+        l.error(b);
       }
   };
-  return /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ f(z, { direction: "row", alignItems: "center", justifyContent: "space-between", sx: { mb: 1 }, children: [
-      /* @__PURE__ */ f(S, { variant: "caption", color: "text.secondary", children: [
+  return /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ p(D, { direction: "row", alignItems: "center", justifyContent: "space-between", sx: { mb: 1 }, children: [
+      /* @__PURE__ */ p(S, { variant: "caption", color: "text.secondary", children: [
         i,
         " (",
-        d.length,
+        u.length,
         ")"
       ] }),
-      !n && /* @__PURE__ */ f(C, { component: "label", sx: { cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, color: "primary.main" }, children: [
-        c ? /* @__PURE__ */ r(M, { size: 14 }) : /* @__PURE__ */ r(le, { sx: { fontSize: 18 } }),
-        /* @__PURE__ */ r(S, { variant: "caption", fontWeight: 600, children: "Add photos" }),
-        /* @__PURE__ */ r("input", { hidden: !0, type: "file", accept: "image/*", multiple: !0, disabled: c, onChange: m })
+      !r && /* @__PURE__ */ p(w, { component: "label", sx: { cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0.5, color: "primary.main" }, children: [
+        d ? /* @__PURE__ */ n(W, { size: 14 }) : /* @__PURE__ */ n(me, { sx: { fontSize: 18 } }),
+        /* @__PURE__ */ n(S, { variant: "caption", fontWeight: 600, children: "Add photos" }),
+        /* @__PURE__ */ n("input", { hidden: !0, type: "file", accept: "image/*", multiple: !0, disabled: d, onChange: h })
       ] })
     ] }),
-    d.length === 0 && /* @__PURE__ */ r(S, { variant: "caption", color: "text.disabled", children: "No photos yet — you can select several at once." }),
-    /* @__PURE__ */ r(C, { sx: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))", gap: 1 }, children: d.map((h) => /* @__PURE__ */ r(C, { sx: {
+    u.length === 0 && /* @__PURE__ */ n(S, { variant: "caption", color: "text.disabled", children: "No photos yet — you can select several at once." }),
+    /* @__PURE__ */ n(w, { sx: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))", gap: 1 }, children: u.map((x) => /* @__PURE__ */ n(w, { sx: {
       position: "relative",
       pt: "100%",
       borderRadius: 1.5,
       overflow: "hidden",
       border: "1px solid",
       borderColor: "divider",
-      backgroundImage: `url(${h.imageUrl})`,
+      backgroundImage: `url(${x.imageUrl})`,
       backgroundSize: "cover",
       backgroundPosition: "center"
-    }, children: !n && /* @__PURE__ */ r(C, { component: "button", type: "button", onClick: () => p(h), "aria-label": "Remove photo", sx: {
+    }, children: !r && /* @__PURE__ */ n(w, { component: "button", type: "button", onClick: () => f(x), "aria-label": "Remove photo", sx: {
       position: "absolute",
       top: 3,
       right: 3,
@@ -1040,110 +1180,110 @@ function Qt({ col: e, value: t, label: i, disabled: n, recordId: a, onChange: o 
       bgcolor: "rgba(0,0,0,0.55)",
       color: "#fff",
       "&:hover": { bgcolor: "rgba(0,0,0,0.8)" }
-    }, children: /* @__PURE__ */ r(St, { sx: { fontSize: 14 } }) }) }, h.id)) })
+    }, children: /* @__PURE__ */ n(Ke, { sx: { fontSize: 14 } }) }) }, x.id)) })
   ] });
 }
-const Xt = (e) => {
+const ui = (e) => {
   const t = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(e ?? "").trim());
   if (!t) return "";
   let i = Number(t[1]);
-  const n = t[3].toUpperCase();
-  return n === "PM" && i !== 12 && (i += 12), n === "AM" && i === 12 && (i = 0), `${String(i).padStart(2, "0")}:${t[2]}`;
-}, Zt = (e) => {
+  const r = t[3].toUpperCase();
+  return r === "PM" && i !== 12 && (i += 12), r === "AM" && i === 12 && (i = 0), `${String(i).padStart(2, "0")}:${t[2]}`;
+}, pi = (e) => {
   const t = /^(\d{2}):(\d{2})$/.exec(String(e ?? "").trim());
   if (!t) return "";
-  const i = Number(t[1]), n = i < 12 ? "AM" : "PM";
-  return `${i === 0 ? 12 : i > 12 ? i - 12 : i}:${t[2]} ${n}`;
-}, K = /* @__PURE__ */ new Map();
-function Yt({ col: e, value: t, onChange: i, onBlur: n, label: a, disabled: o, error: l }) {
-  const c = _(), s = je(), d = e.lookupKey, m = `${d}:${e.useCode ? "code" : "value"}`, [p, h] = k(() => K.get(m) ?? null);
-  H(() => {
-    if (!d || K.has(m)) return;
-    let x = !0;
-    return Promise.resolve(s(d, { limit: 200 })).then((w) => {
-      const A = ((w == null ? void 0 : w.data) ?? w ?? []).map((L) => ({ value: e.useCode ? L.code : L.value, label: L.value })).filter((L) => L.value != null && L.value !== "");
-      K.set(m, A), x && h(A);
-    }).catch((w) => {
-      x && (h([]), c.error(w));
+  const i = Number(t[1]), r = i < 12 ? "AM" : "PM";
+  return `${i === 0 ? 12 : i > 12 ? i - 12 : i}:${t[2]} ${r}`;
+}, B = /* @__PURE__ */ new Map();
+function hi({ col: e, value: t, onChange: i, onBlur: r, label: o, disabled: a, error: l }) {
+  const d = j(), s = Xe(), u = e.lookupKey, h = `${u}:${e.useCode ? "code" : "value"}`, [f, x] = k(() => B.get(h) ?? null);
+  Q(() => {
+    if (!u || B.has(h)) return;
+    let g = !0;
+    return Promise.resolve(s(u, { limit: 200 })).then((F) => {
+      const z = ((F == null ? void 0 : F.data) ?? F ?? []).map((M) => ({ value: e.useCode ? M.code : M.value, label: M.value })).filter((M) => M.value != null && M.value !== "");
+      B.set(h, z), g && x(z);
+    }).catch((F) => {
+      g && (x([]), d.error(F));
     }), () => {
-      x = !1;
+      g = !1;
     };
-  }, [m]);
-  const g = p === null, v = p ?? [], b = t && !v.some((x) => x.value === t);
-  return /* @__PURE__ */ f(ce, { size: "small", fullWidth: !0, error: !!l, disabled: o || g, children: [
-    /* @__PURE__ */ r(Te, { children: a }),
-    /* @__PURE__ */ r(
-      Le,
+  }, [h]);
+  const b = f === null, v = f ?? [], m = t && !v.some((g) => g.value === t);
+  return /* @__PURE__ */ p(ge, { size: "small", fullWidth: !0, error: !!l, disabled: a || b, children: [
+    /* @__PURE__ */ n(Ee, { children: o }),
+    /* @__PURE__ */ n(
+      Ve,
       {
         value: t ?? "",
-        label: a,
-        onChange: (x) => i(e.field, x.target.value),
-        onBlur: () => n == null ? void 0 : n(e.field),
-        children: [...b ? [{ value: t, label: t }] : [], ...v].map((x) => /* @__PURE__ */ r(ee, { value: x.value, children: x.label }, x.value))
+        label: o,
+        onChange: (g) => i(e.field, g.target.value),
+        onBlur: () => r == null ? void 0 : r(e.field),
+        children: [...m ? [{ value: t, label: t }] : [], ...v].map((g) => /* @__PURE__ */ n(ie, { value: g.value, children: g.label }, g.value))
       }
     ),
-    /* @__PURE__ */ r(de, { children: l ?? (g ? "Loading…" : b ? "Not in the current list — kept as-is" : " ") })
+    /* @__PURE__ */ n(be, { children: l ?? (b ? "Loading…" : m ? "Not in the current list — kept as-is" : " ") })
   ] });
 }
-function Jt({ col: e, value: t, onChange: i, label: n, disabled: a, error: o }) {
-  const l = _(), c = je(), s = e.lookupKey, d = `${s}:${e.useCode ? "code" : "value"}`, [m, p] = k(() => K.get(d) ?? null);
-  H(() => {
-    if (!s || K.has(d)) return;
-    let b = !0;
-    return Promise.resolve(c(s, { limit: 200 })).then((y) => {
-      const x = ((y == null ? void 0 : y.data) ?? y ?? []).map((w) => ({ value: e.useCode ? w.code : w.value, label: w.value })).filter((w) => w.value != null && w.value !== "");
-      K.set(d, x), b && p(x);
+function mi({ col: e, value: t, onChange: i, label: r, disabled: o, error: a }) {
+  const l = j(), d = Xe(), s = e.lookupKey, u = `${s}:${e.useCode ? "code" : "value"}`, [h, f] = k(() => B.get(u) ?? null);
+  Q(() => {
+    if (!s || B.has(u)) return;
+    let m = !0;
+    return Promise.resolve(d(s, { limit: 200 })).then((y) => {
+      const g = ((y == null ? void 0 : y.data) ?? y ?? []).map((F) => ({ value: e.useCode ? F.code : F.value, label: F.value })).filter((F) => F.value != null && F.value !== "");
+      B.set(u, g), m && f(g);
     }).catch((y) => {
-      b && (p([]), l.error(y));
+      m && (f([]), l.error(y));
     }), () => {
-      b = !1;
+      m = !1;
     };
-  }, [d]);
-  const h = Array.isArray(t) ? t : [], g = m ?? [], v = (b) => {
-    i(e.field, h.includes(b) ? h.filter((y) => y !== b) : [...h, b]);
+  }, [u]);
+  const x = Array.isArray(t) ? t : [], b = h ?? [], v = (m) => {
+    i(e.field, x.includes(m) ? x.filter((y) => y !== m) : [...x, m]);
   };
-  return /* @__PURE__ */ f(ce, { component: "fieldset", error: !!o, disabled: a, sx: { width: "100%" }, children: [
-    /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 0.5 }, children: n }),
-    m === null && /* @__PURE__ */ r(S, { variant: "caption", color: "text.disabled", children: "Loading…" }),
-    m !== null && g.length === 0 && /* @__PURE__ */ f(S, { variant: "caption", color: "text.disabled", children: [
+  return /* @__PURE__ */ p(ge, { component: "fieldset", error: !!a, disabled: o, sx: { width: "100%" }, children: [
+    /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", sx: { display: "block", mb: 0.5 }, children: r }),
+    h === null && /* @__PURE__ */ n(S, { variant: "caption", color: "text.disabled", children: "Loading…" }),
+    h !== null && b.length === 0 && /* @__PURE__ */ p(S, { variant: "caption", color: "text.disabled", children: [
       "No options configured — add values under Lookups → ",
       s,
       "."
     ] }),
-    /* @__PURE__ */ r(C, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, columnGap: 2 }, children: g.map((b) => /* @__PURE__ */ r(
-      Pe,
+    /* @__PURE__ */ n(w, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, columnGap: 2 }, children: b.map((m) => /* @__PURE__ */ n(
+      _e,
       {
-        label: b.label,
-        control: /* @__PURE__ */ r(
-          Me,
+        label: m.label,
+        control: /* @__PURE__ */ n(
+          je,
           {
             size: "small",
-            checked: h.includes(b.value),
-            disabled: a,
-            onChange: () => v(b.value)
+            checked: x.includes(m.value),
+            disabled: o,
+            onChange: () => v(m.value)
           }
         )
       },
-      b.value
+      m.value
     )) }),
-    /* @__PURE__ */ r(de, { children: o ?? e.helperText ?? " " })
+    /* @__PURE__ */ n(be, { children: a ?? e.helperText ?? " " })
   ] });
 }
-function ei({ col: e, values: t, label: i }) {
-  const [n, a] = k(null), [o, l] = k(!1), [c, s] = k(null);
-  return /* @__PURE__ */ f(C, { children: [
-    /* @__PURE__ */ f(z, { direction: "row", alignItems: "center", spacing: 1, sx: { mb: 1 }, children: [
-      /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", children: i }),
-      /* @__PURE__ */ r(C, { component: "button", type: "button", onClick: async () => {
+function fi({ col: e, values: t, label: i }) {
+  const [r, o] = k(null), [a, l] = k(!1), [d, s] = k(null);
+  return /* @__PURE__ */ p(w, { children: [
+    /* @__PURE__ */ p(D, { direction: "row", alignItems: "center", spacing: 1, sx: { mb: 1 }, children: [
+      /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", children: i }),
+      /* @__PURE__ */ n(w, { component: "button", type: "button", onClick: async () => {
         l(!0), s(null);
         try {
-          a(await e.preview(t));
-        } catch (m) {
-          s((m == null ? void 0 : m.message) ?? "Preview failed");
+          o(await e.preview(t));
+        } catch (h) {
+          s((h == null ? void 0 : h.message) ?? "Preview failed");
         } finally {
           l(!1);
         }
-      }, disabled: o, sx: {
+      }, disabled: a, sx: {
         border: 0,
         background: "none",
         cursor: "pointer",
@@ -1152,210 +1292,284 @@ function ei({ col: e, values: t, label: i }) {
         font: "inherit",
         fontSize: 12,
         fontWeight: 600
-      }, children: o ? "Rendering…" : n ? "Refresh" : "Show preview" })
+      }, children: a ? "Rendering…" : r ? "Refresh" : "Show preview" })
     ] }),
-    c && /* @__PURE__ */ r(S, { variant: "caption", color: "error", children: c }),
-    n && /* @__PURE__ */ f(C, { sx: { border: "1px solid", borderColor: "divider", borderRadius: 2, overflow: "hidden" }, children: [
-      /* @__PURE__ */ f(C, { sx: { px: 2, py: 1, bgcolor: "action.hover", borderBottom: "1px solid", borderColor: "divider" }, children: [
-        /* @__PURE__ */ r(S, { variant: "caption", color: "text.secondary", children: "Subject" }),
-        /* @__PURE__ */ r(S, { variant: "body2", fontWeight: 600, children: n.subject })
+    d && /* @__PURE__ */ n(S, { variant: "caption", color: "error", children: d }),
+    r && /* @__PURE__ */ p(w, { sx: { border: "1px solid", borderColor: "divider", borderRadius: 2, overflow: "hidden" }, children: [
+      /* @__PURE__ */ p(w, { sx: { px: 2, py: 1, bgcolor: "action.hover", borderBottom: "1px solid", borderColor: "divider" }, children: [
+        /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", children: "Subject" }),
+        /* @__PURE__ */ n(S, { variant: "body2", fontWeight: 600, children: r.subject })
       ] }),
-      /* @__PURE__ */ r(
-        C,
+      /* @__PURE__ */ n(
+        w,
         {
           sx: { p: 2, bgcolor: "#fff", color: "#000", overflowX: "auto" },
-          dangerouslySetInnerHTML: { __html: n.html }
+          dangerouslySetInnerHTML: { __html: r.html }
         }
       )
     ] }),
-    !n && !o && !c && /* @__PURE__ */ r(S, { variant: "caption", color: "text.disabled", children: "Renders the subject and body above against sample data — nothing is sent." })
+    !r && !a && !d && /* @__PURE__ */ n(S, { variant: "caption", color: "text.disabled", children: "Renders the subject and body above against sample data — nothing is sent." })
   ] });
 }
-const ti = {
-  time: (e, t, i, n, a, o, l) => /* @__PURE__ */ r(
-    te,
+const gi = {
+  time: (e, t, i, r, o, a, l) => /* @__PURE__ */ n(
+    ne,
     {
       size: "small",
       fullWidth: !0,
-      label: a,
+      label: o,
       type: "time",
-      value: Xt(t),
-      disabled: o,
+      value: ui(t),
+      disabled: a,
       InputLabelProps: { shrink: !0 },
-      onChange: (c) => i(e.field, Zt(c.target.value)),
-      onBlur: () => n == null ? void 0 : n(e.field),
+      onChange: (d) => i(e.field, pi(d.target.value)),
+      onBlur: () => r == null ? void 0 : r(e.field),
       error: !!l,
       helperText: l ?? " "
     }
   ),
-  boolean: (e, t, i, n, a, o) => /* @__PURE__ */ r(
-    Pe,
+  boolean: (e, t, i, r, o, a) => /* @__PURE__ */ n(
+    _e,
     {
-      label: a,
-      control: /* @__PURE__ */ r(
-        Me,
+      label: o,
+      control: /* @__PURE__ */ n(
+        je,
         {
           checked: !!t,
-          disabled: o,
+          disabled: a,
           onChange: (l) => i(e.field, l.target.checked),
-          onBlur: () => n == null ? void 0 : n(e.field)
+          onBlur: () => r == null ? void 0 : r(e.field)
         }
       )
     }
   ),
-  select: (e, t, i, n, a, o, l) => /* @__PURE__ */ f(ce, { size: "small", fullWidth: !0, error: !!l, disabled: o, children: [
-    /* @__PURE__ */ r(Te, { children: a }),
-    /* @__PURE__ */ r(
-      Le,
+  select: (e, t, i, r, o, a, l) => /* @__PURE__ */ p(ge, { size: "small", fullWidth: !0, error: !!l, disabled: a, children: [
+    /* @__PURE__ */ n(Ee, { children: o }),
+    /* @__PURE__ */ n(
+      Ve,
       {
         value: t ?? "",
-        label: a,
-        onChange: (c) => i(e.field, c.target.value),
-        onBlur: () => n == null ? void 0 : n(e.field),
-        children: (e.options ?? []).map((c) => /* @__PURE__ */ r(ee, { value: c.value, children: c.label }, c.value))
+        label: o,
+        onChange: (d) => i(e.field, d.target.value),
+        onBlur: () => r == null ? void 0 : r(e.field),
+        children: (e.options ?? []).map((d) => /* @__PURE__ */ n(ie, { value: d.value, children: d.label }, d.value))
       }
     ),
-    /* @__PURE__ */ r(de, { children: l ?? " " })
+    /* @__PURE__ */ n(be, { children: l ?? " " })
   ] })
-}, ii = (e, t, i, n, a, o, l) => /* @__PURE__ */ r(
-  te,
+}, bi = (e, t, i, r, o, a, l) => /* @__PURE__ */ n(
+  ne,
   {
     size: "small",
     fullWidth: !0,
-    label: a,
-    type: Ut[e.type] ?? "text",
+    label: o,
+    type: li[e.type] ?? "text",
     value: t ?? "",
-    disabled: o,
+    disabled: a,
     multiline: e.type === "textarea",
     rows: e.type === "textarea" ? e.rows ?? 3 : void 0,
     inputProps: e.type === "number" ? { step: e.step ?? "any" } : void 0,
-    InputLabelProps: Ht.has(e.type) ? { shrink: !0 } : void 0,
-    onChange: (c) => i(e.field, c.target.value),
-    onBlur: () => n == null ? void 0 : n(e.field),
+    InputLabelProps: si.has(e.type) ? { shrink: !0 } : void 0,
+    onChange: (d) => i(e.field, d.target.value),
+    onBlur: () => r == null ? void 0 : r(e.field),
     error: !!l,
     helperText: l ?? " "
   }
 );
-function ni({ col: e, value: t, values: i, onChange: n, onBlur: a, error: o, recordId: l, readOnly: c }) {
-  const s = e.formLabel ?? e.headerName ?? e.field, d = !!e.readOnly || !!c, m = Dt(e.type);
-  return m ? /* @__PURE__ */ r(
-    m,
+function yi({ col: e, value: t, values: i, onChange: r, onBlur: o, error: a, recordId: l, readOnly: d }) {
+  const s = e.formLabel ?? e.headerName ?? e.field, u = !!e.readOnly || !!d, h = jt(e.type);
+  return h ? /* @__PURE__ */ n(
+    h,
     {
       col: e,
       value: t,
       values: i,
-      onChange: n,
-      onBlur: a,
+      onChange: r,
+      onBlur: o,
       label: s,
-      disabled: d,
-      readOnly: d,
-      error: o,
+      disabled: u,
+      readOnly: u,
+      error: a,
       recordId: l
     }
-  ) : e.type === "image" ? /* @__PURE__ */ r(Bt, { col: e, value: t, label: s, disabled: d, recordId: l, onChange: n }) : e.type === "lookup" ? /* @__PURE__ */ r(Yt, { col: e, value: t, onChange: n, onBlur: a, label: s, disabled: d, error: o }) : e.type === "multilookup" ? /* @__PURE__ */ r(Jt, { col: e, value: t, onChange: n, label: s, disabled: d, error: o }) : e.type === "preview" ? /* @__PURE__ */ r(ei, { col: e, values: i, label: s }) : e.type === "gallery" ? /* @__PURE__ */ r(Qt, { col: e, value: t, label: s, disabled: d, recordId: l, onChange: n }) : e.type === "collection" ? /* @__PURE__ */ r(Ot, { col: e, value: t, recordId: l, readOnly: d }) : e.type === "imageUpload" ? /* @__PURE__ */ r(qt, { col: e, value: t, onChange: (h) => n(e.field, h), label: s, disabled: d }) : (ti[e.type] ?? ii)(e, t, n, a, s, d, o);
+  ) : e.type === "image" ? /* @__PURE__ */ n(di, { col: e, value: t, label: s, disabled: u, recordId: l, onChange: r }) : e.type === "lookup" ? /* @__PURE__ */ n(hi, { col: e, value: t, onChange: r, onBlur: o, label: s, disabled: u, error: a }) : e.type === "multilookup" ? /* @__PURE__ */ n(mi, { col: e, value: t, onChange: r, label: s, disabled: u, error: a }) : e.type === "preview" ? /* @__PURE__ */ n(fi, { col: e, values: i, label: s }) : e.type === "gallery" ? /* @__PURE__ */ n(ci, { col: e, value: t, label: s, disabled: u, recordId: l, onChange: r }) : e.type === "collection" ? /* @__PURE__ */ n(ti, { col: e, value: t, recordId: l, readOnly: u }) : e.type === "imageUpload" ? /* @__PURE__ */ n(ni, { col: e, value: t, onChange: (x) => r(e.field, x), label: s, disabled: u }) : (gi[e.type] ?? bi)(e, t, r, o, s, u, a);
 }
-function ge({ model: e, values: t, errors: i, touched: n = {}, showAllErrors: a = !1, onChange: o, onBlur: l, readOnly: c = !1 }) {
-  const s = e.getFormSections(), d = s.length === 1 && s[0].section === "Details", m = e.sectionSpan || {}, p = (g) => typeof g.showIf == "function" ? g.showIf(t) : !0, h = (g) => /* @__PURE__ */ r(q, { container: !0, spacing: 2.5, children: g.filter(p).map((v) => {
-    const b = a || n[v.field] ? i[v.field] ?? null : null;
-    return /* @__PURE__ */ r(q, { item: !0, xs: v.formXs ?? 12, sm: v.formSm ?? 6, children: /* @__PURE__ */ r(ni, { col: v, value: t[v.field], values: t, onChange: o, onBlur: l, error: b, recordId: t.id, readOnly: c }) }, v.field);
+function Se({
+  model: e,
+  values: t,
+  errors: i,
+  touched: r = {},
+  showAllErrors: o = !1,
+  onChange: a,
+  onBlur: l,
+  readOnly: d = !1,
+  bare: s = !1
+}) {
+  const u = e.getFormSections(), h = u.length === 1 && u[0].section === "Details", f = e.sectionSpan || {}, x = (v) => typeof v.showIf == "function" ? v.showIf(t) : !0, b = (v) => /* @__PURE__ */ n(K, { container: !0, spacing: 2.5, children: v.filter(x).map((m) => {
+    const y = o || r[m.field] ? i[m.field] ?? null : null;
+    return /* @__PURE__ */ n(K, { item: !0, xs: m.formXs ?? 12, sm: m.formSm ?? 6, children: /* @__PURE__ */ n(yi, { col: m, value: t[m.field], values: t, onChange: a, onBlur: l, error: y, recordId: t.id, readOnly: d }) }, m.field);
   }) });
-  return d ? /* @__PURE__ */ r(C, { sx: { pt: 0.5 }, children: h(s[0].fields) }) : /* @__PURE__ */ r(q, { container: !0, spacing: 2.5, alignItems: "stretch", children: s.map(({ section: g, fields: v }) => /* @__PURE__ */ r(q, { item: !0, xs: 12, md: m[g] ?? 12, children: /* @__PURE__ */ f(Ne, { elevation: 0, sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%", overflow: "hidden" }, children: [
-    /* @__PURE__ */ r(S, { variant: "subtitle1", fontWeight: 700, sx: { px: 3, py: 2 }, children: g }),
-    /* @__PURE__ */ r(ct, {}),
-    /* @__PURE__ */ r(C, { sx: { p: 3 }, children: h(v) })
-  ] }) }, g)) });
+  return s ? /* @__PURE__ */ n(w, { sx: { pt: 0.5 }, children: u.map(({ section: v, fields: m }) => /* @__PURE__ */ p(w, { sx: { mb: 2 }, children: [
+    !h && /* @__PURE__ */ n(
+      S,
+      {
+        variant: "overline",
+        color: "text.secondary",
+        sx: { fontWeight: 700, letterSpacing: "0.06em", display: "block", mb: 0.5 },
+        children: v
+      }
+    ),
+    b(m)
+  ] }, v)) }) : /* @__PURE__ */ n(K, { container: !0, spacing: 2.5, alignItems: "stretch", children: u.map(({ section: v, fields: m }) => /* @__PURE__ */ n(K, { item: !0, xs: 12, md: f[v] ?? 12, children: /* @__PURE__ */ p(re, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%", overflow: "hidden" }, children: [
+    !h && /* @__PURE__ */ n(w, { sx: (y) => ({
+      px: 3,
+      py: 1.75,
+      borderBottom: "1px solid",
+      borderColor: "divider",
+      bgcolor: y.palette.mode === "dark" ? P(y.palette.common.white, 0.02) : P(y.palette.text.primary, 0.015)
+    }), children: /* @__PURE__ */ n(S, { variant: "subtitle2", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: v }) }),
+    /* @__PURE__ */ n(w, { sx: { p: 3 }, children: b(m) })
+  ] }) }, v)) });
 }
-function Mi({ model: e }) {
-  const { id: t } = dt(), i = Re(), n = ue(), { load: a, save: o } = he(), l = t === "new", c = `/${e.api}`, { data: s, isLoading: d, refetch: m } = pe({
-    queryKey: [e.api, "detail", t],
-    queryFn: () => a(e.api, t).then((y) => (y == null ? void 0 : y.data) ?? y),
-    enabled: !l
-  }), p = l ? {} : s ?? {}, h = me({
-    initialValues: e.getDefaultValues(p),
+function Ye({ model: e, id: t, basePath: i, onClose: r }) {
+  const o = qe(), a = t ?? o.id, l = Ge(), d = ye(), { load: s, save: u } = we(e), h = a === "new", f = (i ?? `/${e.api}`).replace(/\/+$/, ""), x = r ?? (() => l(f)), { data: b, isLoading: v, refetch: m } = xe({
+    queryKey: [e.api, "detail", a],
+    queryFn: () => s(e.api, a).then((C) => (C == null ? void 0 : C.data) ?? C),
+    enabled: !h
+  }), y = h ? {} : b ?? {}, g = ve({
+    initialValues: e.getDefaultValues(y),
     enableReinitialize: !0,
     validationSchema: e.getValidationSchema(),
     validate: e.validateFn ?? void 0,
     validateOnChange: !1,
-    onSubmit: async (y, { setSubmitting: x, setFieldError: w }) => {
+    onSubmit: async (C, { setSubmitting: A, setFieldError: R }) => {
       try {
-        e.save ? await e.save(e.serialize(y), { isNew: l, raw: y }) : await o(e.api, e.serialize(y)), n.invalidateQueries({ queryKey: [e.api] }), i(c);
-      } catch (A) {
-        w("_form", (A == null ? void 0 : A.message) ?? "Save failed");
+        e.save ? await e.save(e.serialize(C), { isNew: h, raw: C }) : await u(e.api, e.serialize(C)), d.invalidateQueries({ queryKey: [e.api] }), x();
+      } catch (L) {
+        R("_form", (L == null ? void 0 : L.message) ?? "Save failed");
       } finally {
-        x(!1);
+        A(!1);
       }
     }
   });
-  if (!(l || !d && String(h.values.id ?? "") === String(p.id ?? ""))) return /* @__PURE__ */ r(Vt, {});
-  const v = e.formActions, b = e.headerActions;
-  return /* @__PURE__ */ f(C, { sx: { width: "100%", pb: 6 }, children: [
-    /* @__PURE__ */ f(
-      z,
+  if (!(h || !v && String(g.values.id ?? "") === String(y.id ?? ""))) return /* @__PURE__ */ n(Qt, {});
+  const z = e.formActions, M = e.headerActions;
+  return /* @__PURE__ */ p(w, { sx: { width: "100%", pb: 6 }, children: [
+    /* @__PURE__ */ p(
+      D,
       {
         direction: "row",
         alignItems: "center",
         justifyContent: "space-between",
         flexWrap: "wrap",
         gap: 1.5,
-        sx: { position: "sticky", top: { xs: 56, sm: 64 }, zIndex: 2, bgcolor: "background.default", py: 2, mb: 1 },
+        sx: (C) => ({
+          position: "sticky",
+          top: { xs: 56, sm: 64 },
+          zIndex: 2,
+          py: 2,
+          mb: 2.5,
+          borderBottom: "1px solid",
+          borderColor: "divider",
+          bgcolor: P(C.palette.background.default, 0.85),
+          backdropFilter: "blur(8px)"
+        }),
         children: [
-          /* @__PURE__ */ f(z, { direction: "row", alignItems: "center", spacing: 1, sx: { minWidth: 0 }, children: [
-            /* @__PURE__ */ r(j, { onClick: () => i(c), size: "small", children: /* @__PURE__ */ r(wt, {}) }),
-            /* @__PURE__ */ r(S, { variant: "h5", noWrap: !0, children: l ? `New ${e.title}` : e.getDialogTitle(p) })
+          /* @__PURE__ */ p(D, { direction: "row", alignItems: "center", spacing: 1.5, sx: { minWidth: 0 }, children: [
+            /* @__PURE__ */ n(
+              V,
+              {
+                onClick: x,
+                size: "small",
+                sx: { border: "1px solid", borderColor: "divider", borderRadius: 2 },
+                children: /* @__PURE__ */ n(Lt, { sx: { fontSize: 18 } })
+              }
+            ),
+            /* @__PURE__ */ p(w, { sx: { minWidth: 0 }, children: [
+              /* @__PURE__ */ n(S, { variant: "caption", color: "text.secondary", sx: { display: "block", lineHeight: 1.2 }, children: e.title }),
+              /* @__PURE__ */ n(S, { variant: "h6", noWrap: !0, sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: h ? `New ${e.title}` : e.getDialogTitle(y) })
+            ] })
           ] }),
-          /* @__PURE__ */ f(z, { direction: "row", spacing: 1, alignItems: "center", children: [
-            v && /* @__PURE__ */ r(v, { row: p, onClose: () => i(c), onRefresh: m }),
-            /* @__PURE__ */ r(D, { onClick: () => i(c), disabled: h.isSubmitting, children: "Cancel" }),
-            e.editable && /* @__PURE__ */ r(D, { variant: "contained", onClick: h.submitForm, disabled: h.isSubmitting, sx: { minWidth: 96 }, children: h.isSubmitting ? /* @__PURE__ */ r(M, { size: 20 }) : "Save" })
+          /* @__PURE__ */ p(D, { direction: "row", spacing: 1, alignItems: "center", children: [
+            z && /* @__PURE__ */ n(z, { row: y, onClose: x, onRefresh: m }),
+            /* @__PURE__ */ n(
+              T,
+              {
+                onClick: x,
+                disabled: g.isSubmitting,
+                color: "inherit",
+                sx: { color: "text.secondary" },
+                children: "Cancel"
+              }
+            ),
+            e.editable && /* @__PURE__ */ n(T, { variant: "contained", onClick: g.submitForm, disabled: g.isSubmitting, sx: { minWidth: 96 }, children: g.isSubmitting ? /* @__PURE__ */ n(W, { size: 18, color: "inherit" }) : "Save" })
           ] })
         ]
       }
     ),
-    h.errors._form && /* @__PURE__ */ r(se, { severity: "error", sx: { mb: 2 }, children: h.errors._form }),
-    !l && b && /* @__PURE__ */ r(Ne, { elevation: 0, sx: { p: 2, mb: 2.5, borderRadius: 3, border: "1px solid", borderColor: "divider" }, children: /* @__PURE__ */ r(b, { row: p, onRefresh: m }) }),
-    /* @__PURE__ */ r(
-      ge,
+    g.errors._form && /* @__PURE__ */ n(fe, { severity: "error", sx: { mb: 2.5 }, children: g.errors._form }),
+    !h && M && /* @__PURE__ */ n(re, { sx: { p: 2, mb: 2.5, borderRadius: 3, border: "1px solid", borderColor: "divider" }, children: /* @__PURE__ */ n(M, { row: y, onRefresh: m }) }),
+    /* @__PURE__ */ n(
+      Se,
       {
         model: e,
-        values: h.values,
-        errors: h.errors,
-        touched: h.touched,
-        showAllErrors: h.submitCount > 0,
-        onChange: (y, x) => h.setFieldValue(y, x),
-        onBlur: (y) => h.setFieldTouched(y, !0),
+        values: g.values,
+        errors: g.errors,
+        touched: g.touched,
+        showAllErrors: g.submitCount > 0,
+        onChange: (C, A) => g.setFieldValue(C, A),
+        onBlur: (C) => g.setFieldTouched(C, !0),
         readOnly: !e.editable
       }
     )
   ] });
 }
-function Ni({ model: e, row: t, onClose: i, onRefresh: n }) {
-  const a = ue(), { load: o, save: l } = he(), c = e.loadDetail && !!(t != null && t.id), { data: s, isLoading: d } = pe({
+function Yi({ model: e, mode: t }) {
+  const i = qe()["*"];
+  return (t ?? (i === void 0 ? "state" : "url")) === "url" ? /* @__PURE__ */ n(xi, { model: e, splat: i ?? "" }) : /* @__PURE__ */ n(vi, { model: e });
+}
+function xi({ model: e, splat: t }) {
+  const { pathname: i } = Ct(), r = (t ? i.slice(0, i.length - t.length) : i).replace(/\/+$/, ""), o = t.split("/")[0] || null;
+  return o ? /* @__PURE__ */ n(Ye, { model: e, id: o, basePath: r }) : /* @__PURE__ */ n(Ze, { model: e, basePath: r });
+}
+function vi({ model: e }) {
+  const [t, i] = k(null);
+  return t ? /* @__PURE__ */ n(Ye, { model: e, id: t, onClose: () => i(null) }) : /* @__PURE__ */ n(
+    Ze,
+    {
+      model: e,
+      onOpen: (o) => i(String(o.id)),
+      onNew: () => i("new")
+    }
+  );
+}
+function Ji({ model: e, row: t, onClose: i, onRefresh: r }) {
+  const o = ye(), { load: a, save: l } = we(e), d = e.loadDetail && !!(t != null && t.id), { data: s, isLoading: u } = xe({
     queryKey: [e.api, "detail", t == null ? void 0 : t.id],
-    queryFn: () => o(e.api, t.id).then((g) => (g == null ? void 0 : g.data) ?? g),
-    enabled: c
-  }), m = (c ? s : null) ?? t ?? {}, p = me({
-    initialValues: e.getDefaultValues(m),
+    queryFn: () => a(e.api, t.id).then((b) => (b == null ? void 0 : b.data) ?? b),
+    enabled: d
+  }), h = (d ? s : null) ?? t ?? {}, f = ve({
+    initialValues: e.getDefaultValues(h),
     enableReinitialize: !0,
     validationSchema: e.getValidationSchema(),
     validate: e.validateFn ?? void 0,
     validateOnChange: !1,
     validateOnBlur: !0,
-    onSubmit: async (g, { setSubmitting: v, setFieldError: b }) => {
+    onSubmit: async (b, { setSubmitting: v, setFieldError: m }) => {
       try {
-        const y = g.id == null;
-        e.save ? await e.save(e.serialize(g), { isNew: y, raw: g }) : await l(e.api, e.serialize(g)), await a.invalidateQueries({ queryKey: [e.api] }), i();
+        const y = b.id == null;
+        e.save ? await e.save(e.serialize(b), { isNew: y, raw: b }) : await l(e.api, e.serialize(b)), await o.invalidateQueries({ queryKey: [e.api] }), i();
       } catch (y) {
-        const x = (y == null ? void 0 : y.message) ?? "Save failed";
-        b("_form", x);
+        m("_form", (y == null ? void 0 : y.message) ?? "Save failed");
       } finally {
         v(!1);
       }
     }
   });
   if (!t) return null;
-  const h = e.formActions;
-  return /* @__PURE__ */ f(
-    B,
+  const x = e.formActions;
+  return /* @__PURE__ */ p(
+    X,
     {
       open: !!t,
       onClose: i,
@@ -1363,78 +1577,144 @@ function Ni({ model: e, row: t, onClose: i, onRefresh: n }) {
       fullWidth: !0,
       PaperProps: { sx: { borderRadius: 3 } },
       children: [
-        /* @__PURE__ */ r(ie, { sx: { fontWeight: 700 }, children: e.getDialogTitle(m) }),
-        /* @__PURE__ */ r(Q, { dividers: !0, sx: { bgcolor: "background.default" }, children: c && d ? /* @__PURE__ */ r(C, { sx: { display: "flex", justifyContent: "center", py: 4 }, children: /* @__PURE__ */ r(M, {}) }) : /* @__PURE__ */ f(tt, { children: [
-          p.errors._form && /* @__PURE__ */ r(se, { severity: "error", sx: { mb: 2 }, children: p.errors._form }),
-          /* @__PURE__ */ r(
-            ge,
+        /* @__PURE__ */ n(oe, { sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: e.getDialogTitle(h) }),
+        /* @__PURE__ */ n(Z, { dividers: !0, sx: { bgcolor: "background.default" }, children: d && u ? /* @__PURE__ */ n(w, { sx: { display: "flex", justifyContent: "center", py: 4 }, children: /* @__PURE__ */ n(W, { size: 26 }) }) : /* @__PURE__ */ p(ht, { children: [
+          f.errors._form && /* @__PURE__ */ n(fe, { severity: "error", sx: { mb: 2 }, children: f.errors._form }),
+          /* @__PURE__ */ n(
+            Se,
             {
+              bare: !0,
               model: e,
-              values: p.values,
-              errors: p.errors,
-              touched: p.touched,
-              showAllErrors: p.submitCount > 0,
-              onChange: (g, v) => p.setFieldValue(g, v),
-              onBlur: (g) => p.setFieldTouched(g, !0)
+              values: f.values,
+              errors: f.errors,
+              touched: f.touched,
+              showAllErrors: f.submitCount > 0,
+              onChange: (b, v) => f.setFieldValue(b, v),
+              onBlur: (b) => f.setFieldTouched(b, !0)
             }
           )
         ] }) }),
-        /* @__PURE__ */ f(X, { sx: { px: 3, py: 1.5 }, children: [
-          /* @__PURE__ */ r(D, { onClick: i, disabled: p.isSubmitting, children: e.editable ? "Cancel" : "Close" }),
-          e.editable && /* @__PURE__ */ r(
-            D,
+        /* @__PURE__ */ p(Y, { sx: { px: 3, py: 2, gap: 1 }, children: [
+          /* @__PURE__ */ n(T, { onClick: i, disabled: f.isSubmitting, color: "inherit", sx: { color: "text.secondary" }, children: e.editable ? "Cancel" : "Close" }),
+          e.editable && /* @__PURE__ */ n(
+            T,
             {
               variant: "contained",
-              onClick: p.submitForm,
-              disabled: p.isSubmitting || c && d,
-              startIcon: p.isSubmitting ? /* @__PURE__ */ r(M, { size: 16 }) : null,
-              children: p.isSubmitting ? "Saving…" : "Save"
+              onClick: f.submitForm,
+              disabled: f.isSubmitting || d && u,
+              sx: { minWidth: 96 },
+              children: f.isSubmitting ? /* @__PURE__ */ n(W, { size: 18, color: "inherit" }) : "Save"
             }
           ),
-          h && /* @__PURE__ */ r(h, { row: m, onClose: i, onRefresh: n })
+          x && /* @__PURE__ */ n(x, { row: h, onClose: i, onRefresh: r })
         ] })
       ]
     }
   );
 }
+const Ci = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
+function er(e = {}) {
+  const { mode: t = "light", primary: i = "#4F46E5", radius: r = 10, fontFamily: o = Ci, ...a } = e, l = t === "dark", d = l ? "rgba(255,255,255,0.10)" : "rgba(17,24,39,0.08)";
+  return kt({
+    palette: {
+      mode: t,
+      primary: { main: i },
+      success: { main: l ? "#4ADE80" : "#16A34A" },
+      warning: { main: l ? "#FBBF24" : "#D97706" },
+      error: { main: l ? "#F87171" : "#DC2626" },
+      info: { main: l ? "#60A5FA" : "#2563EB" },
+      divider: d,
+      background: {
+        default: l ? "#0B0D12" : "#F6F7F9",
+        paper: l ? "#12151C" : "#FFFFFF"
+      },
+      text: l ? { primary: "#E7E9EE", secondary: "#9AA3B2", disabled: "#5C6474" } : { primary: "#111827", secondary: "#6B7280", disabled: "#9CA3AF" }
+    },
+    shape: { borderRadius: r },
+    typography: {
+      fontFamily: o,
+      h4: { fontWeight: 700, letterSpacing: "-0.02em" },
+      h5: { fontWeight: 700, letterSpacing: "-0.02em" },
+      h6: { fontWeight: 650, letterSpacing: "-0.01em" },
+      subtitle1: { fontWeight: 600 },
+      subtitle2: { fontWeight: 600 },
+      button: { textTransform: "none", fontWeight: 600 }
+    },
+    components: {
+      MuiPaper: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: { root: { backgroundImage: "none" } }
+      },
+      MuiButton: {
+        defaultProps: { disableElevation: !0 },
+        styleOverrides: {
+          root: { borderRadius: 8, paddingInline: 14, minHeight: 36 },
+          sizeSmall: { minHeight: 32, paddingInline: 12 }
+        }
+      },
+      MuiIconButton: { styleOverrides: { root: { borderRadius: 8 } } },
+      MuiTextField: { defaultProps: { size: "small" } },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            backgroundColor: l ? "rgba(255,255,255,0.02)" : "#FFFFFF",
+            "& fieldset": { borderColor: d },
+            "&:hover fieldset": { borderColor: P(i, 0.45) }
+          },
+          input: { "&::placeholder": { opacity: 0.7 } }
+        }
+      },
+      MuiChip: { styleOverrides: { root: { fontWeight: 600, borderRadius: 7 } } },
+      MuiDialog: { styleOverrides: { paper: { borderRadius: 16 } } },
+      MuiAlert: { styleOverrides: { root: { borderRadius: 10 } } },
+      MuiTooltip: {
+        styleOverrides: { tooltip: { fontSize: 12, borderRadius: 7, paddingBlock: 6 } }
+      },
+      MuiMenu: { styleOverrides: { paper: { borderRadius: 10, border: `1px solid ${d}` } } }
+    }
+  }, a);
+}
 export {
-  Ot as CollectionField,
-  Et as ConfirmDialog,
-  Gt as CropDialog,
-  Ti as EmptyState,
-  ni as FormField,
-  Pi as GridBase,
-  Nt as GridToolbar,
-  qt as ImageUploadField,
-  Vt as Loading,
-  Ni as ModelDialog,
-  ge as ModelForm,
-  wi as ModelKitProvider,
-  Mi as ModelPage,
-  Rt as PageHeader,
-  Li as StatusChip,
-  Ft as ToastProvider,
-  Di as UiModel,
-  Fi as configureFormats,
-  Si as createApiClient,
-  $t as createTokenStore,
-  Ai as dateOnly,
-  zt as dateTime,
-  Dt as getFieldComponent,
-  $i as getFieldType,
-  Tt as isArrayFieldType,
-  Pt as isSerializedFieldType,
-  Lt as isValidatedFieldType,
-  It as makeCrud,
-  Ii as money,
-  ki as multipart,
-  T as registerFieldType,
-  zi as registeredFieldTypes,
-  Ci as restCrud,
-  he as useCrud,
-  At as useImageUploader,
-  je as useLookupSource,
-  fe as useModelKit,
-  _ as useToast
+  ti as CollectionField,
+  Yt as ConfirmDialog,
+  ai as CropDialog,
+  Xt as EmptyState,
+  yi as FormField,
+  Ze as GridBase,
+  Ht as GridToolbar,
+  ni as ImageUploadField,
+  Qt as Loading,
+  Ji as ModelDialog,
+  Se as ModelForm,
+  ji as ModelKitProvider,
+  Ye as ModelPage,
+  Yi as ModelScreen,
+  Ut as PageHeader,
+  Zi as StatusChip,
+  Wt as ToastProvider,
+  Xi as UiModel,
+  Ki as configureFormats,
+  Gi as createApiClient,
+  Vt as createTokenStore,
+  er as createUiKitTheme,
+  Hi as dateOnly,
+  _t as dateTime,
+  jt as getFieldComponent,
+  Ui as getFieldType,
+  Gt as isArrayFieldType,
+  Kt as isSerializedFieldType,
+  qt as isValidatedFieldType,
+  Nt as makeCrud,
+  Bi as money,
+  qi as multipart,
+  $ as registerFieldType,
+  Qi as registeredFieldTypes,
+  _i as restCrud,
+  we as useCrud,
+  Et as useImageUploader,
+  Xe as useLookupSource,
+  Ce as useModelKit,
+  j as useToast
 };
 //# sourceMappingURL=ui-kit.js.map

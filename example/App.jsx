@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ThemeProvider, createTheme, CssBaseline, Container } from '@mui/material'
+import { ThemeProvider, CssBaseline, Container, TextField } from '@mui/material'
 import {
-  ModelKitProvider, UiModel, GridBase, ModelPage, registerFieldType,
+  ModelKitProvider, UiModel, ModelScreen, createUiKitTheme, registerFieldType, StatusChip,
 } from '../src/index.js'
 
 // ─── 1. A model ───────────────────────────────────────────────────────────────
@@ -11,7 +11,13 @@ const ProductsModel = new UiModel({
   api: 'products',
   title: 'Product',
   subtitle: 'Everything the catalogue sells',
-  customFilters: [{ type: 'search', field: 'search', placeholder: 'Search products…' }],
+  customFilters: [
+    { type: 'search', field: 'search', placeholder: 'Search products…' },
+    {
+      type: 'select', field: 'status', label: 'Status',
+      options: [{ value: 'draft', label: 'Draft' }, { value: 'live', label: 'Live' }],
+    },
+  ],
   sectionSpan: { Basics: 8, Pricing: 4 },
   columns: [
     { field: 'id', headerName: 'ID', width: 70, hideInForm: true },
@@ -24,6 +30,7 @@ const ProductsModel = new UiModel({
     {
       field: 'status', headerName: 'Status', type: 'select', width: 120, section: 'Basics',
       options: [{ value: 'draft', label: 'Draft' }, { value: 'live', label: 'Live' }],
+      renderCell: ({ value }) => <StatusChip value={value} />,
     },
     { field: 'price', headerName: 'Price', type: 'number', width: 110, required: true, min: 0, section: 'Pricing' },
     { field: 'inStock', headerName: 'In stock', type: 'boolean', width: 110, section: 'Pricing' },
@@ -38,15 +45,12 @@ const ProductsModel = new UiModel({
 registerFieldType('chips', {
   arrayValue: true,
   component: ({ value, onChange, col, label, disabled }) => (
-    <label style={{ display: 'block', font: '12px system-ui', color: '#666' }}>
-      {label}
-      <input
-        style={{ display: 'block', width: '100%', padding: 8, marginTop: 4 }}
-        disabled={disabled}
-        value={(value ?? []).join(', ')}
-        onChange={(e) => onChange(col.field, e.target.value.split(',').map((s) => s.trim()).filter(Boolean))}
-      />
-    </label>
+    <TextField
+      fullWidth size="small" label={label} disabled={disabled}
+      helperText="Comma separated"
+      value={(value ?? []).join(', ')}
+      onChange={(e) => onChange(col.field, e.target.value.split(',').map((s) => s.trim()).filter(Boolean))}
+    />
   ),
 })
 
@@ -60,8 +64,9 @@ const db = [
 ]
 const wait = (v) => new Promise((res) => setTimeout(() => res(v), 250))
 const crud = {
-  list: (_r, { page = 1, limit = 50, search = '' } = {}) => {
-    const rows = db.filter((p) => p.name.toLowerCase().includes(String(search).toLowerCase()))
+  list: (_r, { page = 1, limit = 50, search = '', status = '' } = {}) => {
+    const rows = db.filter((p) =>
+      p.name.toLowerCase().includes(String(search).toLowerCase()) && (!status || p.status === status))
     return wait({ data: rows.slice((page - 1) * limit, page * limit), pagination: { total: rows.length } })
   },
   load: (_r, id) => wait({ data: db.find((p) => String(p.id) === String(id)) ?? {} }),
@@ -75,7 +80,7 @@ const crud = {
 
 // ─── 4. Mount ─────────────────────────────────────────────────────────────────
 const qc = new QueryClient()
-const theme = createTheme()
+const theme = createUiKitTheme()
 
 export default function App() {
   return (
@@ -84,13 +89,13 @@ export default function App() {
       <QueryClientProvider client={qc}>
         <ModelKitProvider crud={crud}>
           <BrowserRouter>
-            <Container sx={{ py: 4 }} maxWidth="lg">
+            <Container sx={{ py: 5 }} maxWidth="lg">
               <Routes>
                 <Route path="/" element={<Navigate to="/products" replace />} />
-                {/* GridBase navigates to /{api}/{id} and /{api}/new — ModelPage
-                    serves both from the same route. */}
-                <Route path="/products" element={<GridBase model={ProductsModel} />} />
-                <Route path="/products/:id" element={<ModelPage model={ProductsModel} />} />
+                {/* One route for the whole screen. /products is the grid,
+                    /products/5 and /products/new are the form — ModelScreen
+                    switches between them. */}
+                <Route path="/products/*" element={<ModelScreen model={ProductsModel} />} />
               </Routes>
             </Container>
           </BrowserRouter>

@@ -2,51 +2,51 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { DataGrid, GridFooterContainer, GridPagination } from '@mui/x-data-grid'
-import { Button, Stack, Box, IconButton, Tooltip } from '@mui/material'
+import { Button, Stack, Box, IconButton, Tooltip, Paper, LinearProgress, Typography } from '@mui/material'
+import { alpha } from '@mui/material/styles'
 import AddIcon from '@mui/icons-material/Add'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import GridToolbar from './GridToolbar.jsx'
-import { PageHeader, ConfirmDialog } from './ui.jsx'
+import { PageHeader, ConfirmDialog, EmptyState } from './ui.jsx'
 import { useToast } from './Toast.jsx'
 import { useCrud } from '../context/ModelKitProvider.jsx'
 
-// Grid footer: refresh button (left) + pagination (right). Clicking spins the
-// icon one full turn for feedback (the fetch is often too fast to show a loader).
-function GridFooter({ onRefresh }) {
+function GridFooter({ onRefresh, rowCount, label }) {
   const [spin, setSpin] = useState(false)
   const handle = () => { setSpin(true); onRefresh() }
   return (
-    <GridFooterContainer>
-      <Tooltip title="Refresh">
-        <IconButton size="small" onClick={handle} sx={{ ml: 1 }}>
-          <RefreshIcon fontSize="small" onAnimationEnd={() => setSpin(false)}
-            sx={{
-              animation: spin ? 'gridRefreshSpin 0.6s ease' : 'none',
-              '@keyframes gridRefreshSpin': { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
-            }} />
-        </IconButton>
-      </Tooltip>
+    <GridFooterContainer sx={{ px: 1, borderTop: '1px solid', borderColor: 'divider' }}>
+      <Stack direction="row" alignItems="center" spacing={0.5} sx={{ pl: 1 }}>
+        <Tooltip title="Refresh">
+          <IconButton size="small" onClick={handle}>
+            <RefreshIcon fontSize="small" onAnimationEnd={() => setSpin(false)}
+              sx={{
+                animation: spin ? 'gridRefreshSpin 0.6s ease' : 'none',
+                '@keyframes gridRefreshSpin': { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
+              }} />
+          </IconButton>
+        </Tooltip>
+        <Typography variant="caption" color="text.secondary">
+          {rowCount} {label}{rowCount === 1 ? '' : 's'}
+        </Typography>
+      </Stack>
       <GridPagination />
     </GridFooterContainer>
   )
 }
 
-// ─── GridBase ─────────────────────────────────────────────────────────────────
-// <GridBase model={UsersModel} />  — the whole screen from one config.
-// Fetches list(api), renders a server-paginated DataGrid, config-driven filter
-// toolbar, a PageHeader with a "New" button, and a ModelDialog on row double-click.
+function GridLoader() {
+  return <LinearProgress sx={{ height: 2 }} />
+}
 
-export default function GridBase({ model }) {
+export default function GridBase({ model, basePath, onOpen, onNew }) {
   const api = model.api
   const columns = model.getGridColumns()
   const customFilters = model.customFilters ?? []
-  // A column opted into `headerFilter: true` with a `lookupKey` (the same prop
-  // FormField already uses for lookup-driven selects) needs that Lookup key's
-  // values fetched for its header-filter dropdown — collected automatically
-  // alongside whatever the model itself declares in `combos` (e.g. for a
-  // customFilter's dropdown, like Pet Type on the Users grid).
+  // A column with `headerFilter: true` + `lookupKey` needs that key's values for
+  // its dropdown, fetched alongside whatever the model declares in `combos`.
   const columnLookupKeys = columns.filter((c) => c.headerFilter && c.lookupKey).map((c) => c.lookupKey)
   const combosParam = Array.from(new Set([...(model.combos ?? []), ...columnLookupKeys])).join(',')
   const height = model.height ?? 620
@@ -57,11 +57,12 @@ export default function GridBase({ model }) {
   const qc = useQueryClient()
   const navigate = useNavigate()
   const toast = useToast()
-  const { list, deleteOne } = useCrud()
+  const { list, deleteOne } = useCrud(model)
   const onRefresh = () => qc.invalidateQueries({ queryKey: [api] })
+  const base = (basePath ?? `/${api}`).replace(/\/+$/, '')
+  const openRecord = onOpen ?? ((row) => navigate(`${base}/${row.id}`))
+  const openNew = onNew ?? (() => navigate(`${base}/new`))
 
-  // Row actions (edit/delete) are shown when the model allows them. `deletable`
-  // defaults to `editable`; set model.deletable = false to hide the delete icon.
   const canEdit = model.editable
   const canDelete = model.deletable ?? model.editable
 
@@ -88,10 +89,9 @@ export default function GridBase({ model }) {
     setPage(0)
   }
 
-  // DataGrid Community (no Pro license here) hides its per-column filter behind
-  // a hover-to-reveal column menu — not discoverable. So `headerFilter: true`
-  // columns get a visible dropdown in the same toolbar row as customFilters
-  // instead, driving the exact same `filterModel` the column menu would.
+  // DataGrid Community hides its per-column filter behind a hover-to-reveal menu,
+  // so `headerFilter` columns get a visible dropdown in the toolbar instead,
+  // driving the same filterModel the column menu would.
   const autoFilters = columns
     .filter((c) => c.headerFilter && (c.lookupKey || c.type === 'boolean'))
     .map((c) => ({
@@ -121,9 +121,12 @@ export default function GridBase({ model }) {
     })
     setPage(0)
   }
+  const onClearFilters = () => {
+    setFilterValues(initialFilterValues)
+    setFilterModel({ items: [] })
+    setPage(0)
+  }
 
-  // Translate the DataGrid column filter into backend descriptors
-  // { fieldName, operator, value, type } — the type comes from the column def.
   const columnFilters = (filterModel.items || [])
     .filter((it) => it.value !== undefined && it.value !== '' || ['isEmpty', 'isNotEmpty'].includes(it.operator))
     .map((it) => {
@@ -149,38 +152,35 @@ export default function GridBase({ model }) {
   const rowCount = body?.pagination?.total ?? rows.length
   const combos = body?.combos ?? {}
 
-  // Append an actions column (edit + delete) when the model permits it.
   const RowActions = model.rowActions
   const actionsCol = (canEdit || canDelete || RowActions) && {
-    field: '__actions__', headerName: 'Actions', width: RowActions ? 150 : 110, sortable: false,
-    filterable: false, disableColumnMenu: true, align: 'center', headerAlign: 'center',
+    field: '__actions__', headerName: '', width: RowActions ? 150 : 96, sortable: false,
+    filterable: false, disableColumnMenu: true, align: 'right', headerAlign: 'right',
     renderCell: ({ row }) => (
-      <Stack direction="row" spacing={0.5}>
-        {/* Model-supplied buttons come first — they are the row's primary verb
-            (e.g. Resend), with edit/delete as the generic fallbacks. */}
+      // Model-supplied buttons come first — they are the row's primary verb, with
+      // edit/delete as the generic fallbacks.
+      <Stack direction="row" spacing={0.25} className="rowActions" justifyContent="flex-end" sx={{ width: '100%' }}>
         {RowActions && <RowActions row={row} onRefresh={onRefresh} />}
         {canEdit && (
           <Tooltip title="Edit">
-            <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/${api}/${row.id}`) }}>
-              <EditIcon fontSize="small" />
+            <IconButton size="small" onClick={(e) => { e.stopPropagation(); openRecord(row) }}>
+              <EditIcon sx={{ fontSize: 17 }} />
             </IconButton>
           </Tooltip>
         )}
         {canDelete && (
           <Tooltip title="Delete">
             <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); setConfirmRow(row) }}>
-              <DeleteIcon fontSize="small" />
+              <DeleteIcon sx={{ fontSize: 17 }} />
             </IconButton>
           </Tooltip>
         )}
       </Stack>
     ),
   }
-  // `headerFilter: true` + `lookupKey: 'KeyName'` together turn a column's filter
-  // into a dropdown sourced from that Lookup key (fetched above via combosParam)
-  // instead of DataGrid's free-text operators. `headerFilter: false` opts a
-  // column out of filtering entirely — everything else keeps DataGrid's default
-  // (filterable, generic contains/equals operators).
+
+  // `headerFilter: true` + `lookupKey` turns the column filter into a dropdown
+  // sourced from that key; `headerFilter: false` opts out of filtering entirely.
   const resolveColumn = (c) => {
     if (c.headerFilter === false) return { ...c, filterable: false }
     if (c.headerFilter && c.lookupKey) {
@@ -200,45 +200,89 @@ export default function GridBase({ model }) {
           <Stack direction="row" spacing={1}>
             {model.gridActions && <model.gridActions onRefresh={onRefresh} />}
             {model.creatable && (
-              <Button variant="contained" startIcon={<AddIcon />} onClick={() => navigate(`/${api}/new`)}>
+              <Button variant="contained" startIcon={<AddIcon sx={{ fontSize: 18 }} />} onClick={openNew}>
                 New {model.title}
               </Button>
             )}
           </Stack>
         )}
       />
+
       {error && (
-        <Box sx={{ mb: 2, color: 'error.main', fontSize: 14 }}>
+        <Paper sx={(t) => ({
+          mb: 2, px: 2, py: 1.25, borderRadius: 2, fontSize: 14,
+          color: 'error.main', bgcolor: alpha(t.palette.error.main, 0.08),
+          border: '1px solid', borderColor: alpha(t.palette.error.main, 0.2),
+        })}>
           {error?.message || 'Failed to load data.'}
-        </Box>
+        </Paper>
       )}
-      <GridToolbar filters={allFilters} filterValues={allFilterValues} onFilterChange={onAnyFilterChange} combos={combos} />
-      <DataGrid
-        rows={rows}
-        columns={gridColumns}
-        loading={isLoading || isFetching}
-        getRowId={(r) => r.id}
-        rowCount={rowCount}
-        paginationMode="server"
-        paginationModel={{ page, pageSize }}
-        pageSizeOptions={pageSizeOptions}
-        onPaginationModelChange={(m) => { setPage(m.page); setPageSize(m.pageSize) }}
-        disableRowSelectionOnClick
-        // Fully server-side filtering — the column filter is sent to the backend
-        // as descriptors (no client-side row hiding).
-        filterMode="server"
-        filterModel={filterModel}
-        onFilterModelChange={(m) => { setFilterModel(m); setPage(0) }}
-        slots={{ footer: GridFooter }}
-        slotProps={{ footer: { onRefresh } }}
-        onRowDoubleClick={({ row }) => navigate(`/${api}/${row.id}`)}
-        sx={{
-          height,
-          bgcolor: 'background.paper',
-          borderRadius: 2,
-          '& .MuiDataGrid-row': { cursor: 'pointer' },
-        }}
-      />
+
+      <Paper sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
+        <GridToolbar
+          filters={allFilters}
+          filterValues={allFilterValues}
+          onFilterChange={onAnyFilterChange}
+          onClear={onClearFilters}
+          combos={combos}
+        />
+        <DataGrid
+          rows={rows}
+          columns={gridColumns}
+          loading={isLoading || isFetching}
+          getRowId={(r) => r.id}
+          rowCount={rowCount}
+          rowHeight={52}
+          columnHeaderHeight={44}
+          paginationMode="server"
+          paginationModel={{ page, pageSize }}
+          pageSizeOptions={pageSizeOptions}
+          onPaginationModelChange={(m) => { setPage(m.page); setPageSize(m.pageSize) }}
+          disableRowSelectionOnClick
+          disableColumnSelector
+          disableDensitySelector
+          // Fully server-side: the column filter is sent to the backend as
+          // descriptors, with no client-side row hiding.
+          filterMode="server"
+          filterModel={filterModel}
+          onFilterModelChange={(m) => { setFilterModel(m); setPage(0) }}
+          slots={{
+            footer: GridFooter,
+            loadingOverlay: GridLoader,
+            noRowsOverlay: () => <EmptyState message={`No ${model.title.toLowerCase()}s found`} hint="Try clearing the filters, or create one." />,
+          }}
+          slotProps={{ footer: { onRefresh, rowCount, label: model.title.toLowerCase() } }}
+          onRowDoubleClick={({ row }) => openRecord(row)}
+          sx={(t) => ({
+            height,
+            border: 0,
+            '--DataGrid-overlayHeight': '240px',
+            '& .MuiDataGrid-columnHeaders': { borderBottom: '1px solid', borderColor: 'divider' },
+            '& .MuiDataGrid-columnHeader': {
+              bgcolor: t.palette.mode === 'dark'
+                ? alpha(t.palette.common.white, 0.02)
+                : alpha(t.palette.text.primary, 0.015),
+            },
+            '& .MuiDataGrid-columnHeaderTitle': {
+              fontSize: 11.5, fontWeight: 700, letterSpacing: '0.05em',
+              textTransform: 'uppercase', color: t.palette.text.secondary,
+            },
+            '& .MuiDataGrid-columnSeparator': { display: 'none' },
+            '& .MuiDataGrid-cell': { fontSize: 14, borderColor: 'divider' },
+            '& .MuiDataGrid-cell:focus, & .MuiDataGrid-cell:focus-within': { outline: 'none' },
+            '& .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within': { outline: 'none' },
+            '& .MuiDataGrid-row': { cursor: 'pointer' },
+            '& .MuiDataGrid-row:hover': { bgcolor: alpha(t.palette.primary.main, 0.045) },
+            // Row actions stay reachable on touch but recede until the row is hovered.
+            '& .rowActions': { opacity: 0.45, transition: 'opacity .15s' },
+            '& .MuiDataGrid-row:hover .rowActions': { opacity: 1 },
+            '& .MuiDataGrid-footerContainer': { minHeight: 48 },
+            '& .MuiDataGrid-overlayWrapperInner': { display: 'grid', placeItems: 'center' },
+            '& .MuiTablePagination-root': { fontSize: 13 },
+          })}
+        />
+      </Paper>
+
       <ConfirmDialog
         open={!!confirmRow}
         title={`Delete ${model.title}`}

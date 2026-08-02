@@ -1,18 +1,11 @@
-// ─── Default data layer ───────────────────────────────────────────────────────
-// The shipped convention (id travels in the query for reads and in the BODY for
-// mutations — no /:id path params anywhere):
-//
-//   list:      GET    /{resource}?page&limit&…filters
-//   load:      GET    /{resource}?id={id}
-//   save:      POST   /{resource}          { ...data }        (create)
-//              PUT    /{resource}          { id, ...data }    (update)
-//   deleteOne: DELETE /{resource}          { id }
-//
-// The axios instance is expected to unwrap to the response body (createApiClient
-// does this), so these resolve to { success, data, pagination?, combos? }.
-//
-// If your backend uses classic REST-with-:id, pass your own `crud` to
-// <ModelKitProvider> — see restCrud below for a ready-made one.
+// The default data layer. Ids travel in the query for reads and in the body for
+// mutations:
+//   list      GET    /{resource}?page&limit&…filters
+//   load      GET    /{resource}?id={id}
+//   save      POST   /{resource} { ...data }  ·  PUT /{resource} { id, ...data }
+//   deleteOne DELETE /{resource} { id }
+// The client is expected to unwrap to the response body (createApiClient does),
+// so these resolve to { success, data, pagination?, combos? }.
 
 export function makeCrud({ client, connections = {} }) {
   const url = (resource) => {
@@ -36,10 +29,8 @@ export function makeCrud({ client, connections = {} }) {
   }
 }
 
-// ─── Classic REST alternative ─────────────────────────────────────────────────
-// GET /resource · GET /resource/:id · POST /resource · PUT /resource/:id ·
-// DELETE /resource/:id. Wire it up with:
-//   <ModelKitProvider crud={restCrud({ client, connections })} …>
+// Classic REST with the id in the path, for backends that expect it:
+//   <ModelKitProvider crud={restCrud({ client, connections })}>
 export function restCrud({ client, connections = {} }) {
   const url = (resource) => connections[resource] ?? `/${resource}`
   return {

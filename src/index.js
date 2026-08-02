@@ -1,7 +1,3 @@
-// ─── ui-kit ──────────────────────────────────────────────────────
-// Model-driven admin CRUD for React + MUI. One UiModel config drives a
-// server-paginated DataGrid, a sectioned form, Yup validation and Formik state.
-
 // Wiring
 export { ModelKitProvider, useModelKit, useCrud, useLookupSource, useImageUploader } from './context/ModelKitProvider.jsx'
 export { createApiClient, createTokenStore, multipart } from './api/createApiClient.js'
@@ -11,6 +7,7 @@ export { makeCrud, restCrud } from './api/crud.js'
 export { UiModel } from './model/UiModel.js'
 
 // Screens
+export { default as ModelScreen } from './components/ModelScreen.jsx'
 export { default as GridBase } from './components/GridBase.jsx'
 export { default as ModelPage } from './components/ModelPage.jsx'
 export { default as ModelDialog } from './components/ModelDialog.jsx'
@@ -28,6 +25,7 @@ export {
 } from './fields/registry.js'
 
 // Shared UI (also usable on your own pages)
+export { createUiKitTheme } from './theme.js'
 export { ToastProvider, useToast } from './components/Toast.jsx'
 export { PageHeader, Loading, EmptyState, StatusChip, ConfirmDialog } from './components/ui.jsx'
 export { configureFormats, money, dateTime, dateOnly } from './utils/format.js'

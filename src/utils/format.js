@@ -1,11 +1,6 @@
-// ─── Formatting ───────────────────────────────────────────────────────────────
-// Pure JS, no JSX — UiModel depends on this for its timestamp columns, so it
-// must stay importable outside a bundler.
-//
-// Locale and currency are module-level so grid columns can reference the
-// formatters directly (`valueFormatter: money`) without threading config through
-// every column def. Set them once at app startup:
-//   configureFormats({ locale: 'en-US', currency: 'USD' })
+// Locale and currency are module-level so column defs can reference the
+// formatters directly (`valueFormatter: money`) without threading config
+// through. Set them once at startup with configureFormats().
 
 const formats = { locale: 'en-IN', currency: 'INR' }
 

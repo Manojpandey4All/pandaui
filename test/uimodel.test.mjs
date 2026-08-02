@@ -162,3 +162,42 @@ test('restCrud puts the id in the path', async () => {
   assert.deepEqual(calls[1], ['/things/5', { name: 'x' }])
   assert.equal(calls[2], '/things/5')
 })
+
+// The provider composes its crud the same way, so this is the resolution order
+// a consumer gets: framework default → provider `crud` → model `crud`.
+const resolveCrud = (client, connections, provider, model) => ({
+  ...makeCrud({ client, connections }),
+  ...(provider ?? {}),
+  ...(model?.crud ?? {}),
+})
+
+test('a partial crud overrides one method and keeps the framework default', async () => {
+  const calls = []
+  const client = {
+    get: (u, c) => (calls.push(['get', u, c?.params]), Promise.resolve({ data: [] })),
+    post: () => Promise.resolve({}), put: () => Promise.resolve({}), delete: () => Promise.resolve({}),
+  }
+  const saved = []
+  const crud = resolveCrud(client, { things: '/things' }, { save: (r, v) => (saved.push([r, v]), Promise.resolve({})) })
+
+  await crud.save('things', { name: 'x' })
+  await crud.list('things', { page: 1 })
+
+  assert.deepEqual(saved, [['things', { name: 'x' }]], 'the supplied save must be used')
+  assert.deepEqual(calls, [['get', '/things', { page: 1 }]], 'list must still be the framework default')
+})
+
+test('a model crud wins over the provider crud for that model only', async () => {
+  const hits = []
+  const provider = { load: () => (hits.push('provider'), Promise.resolve({})) }
+  const model = new UiModel({
+    api: 'things', columns: [],
+    crud: { load: () => (hits.push('model'), Promise.resolve({})) },
+  })
+  const plain = new UiModel({ api: 'others', columns: [] })
+
+  await resolveCrud(null, {}, provider, model).load('things', 1)
+  await resolveCrud(null, {}, provider, plain).load('others', 1)
+
+  assert.deepEqual(hits, ['model', 'provider'])
+})

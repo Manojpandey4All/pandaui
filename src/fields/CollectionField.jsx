@@ -8,28 +8,24 @@ import { Add, Edit, Delete } from '@mui/icons-material'
 import ModelForm from '../components/ModelForm.jsx'
 import { useToast } from '../components/Toast.jsx'
 
-// ─── CollectionField ──────────────────────────────────────────────────────────
-// Renders a related child collection (e.g. a user's pets) as cards inside the
-// parent form, with add/edit/delete driven by a child UiModel. Declared in the
-// parent model as one column:
+// A related child collection (e.g. a user's pets) rendered as cards inside the
+// parent form, driven by a child UiModel:
 //   { field: 'pets', type: 'collection', itemModel: PetModel,
-//     onDelete: (id, parentId) => api.delete('/users/pets', { data: { userId: parentId, id } }),
-//     renderCard?: (item) => JSX }
-// Items are managed locally (seeded from the loaded detail) so no parent refetch
-// is needed; the child model's save(values,{isNew,parentId}) persists each item.
+//     onDelete: (id, parentId) => …, renderCard?: (item) => JSX }
+// Items are managed locally so no parent refetch is needed; the child model's
+// save(values, { isNew, parentId }) persists each one.
 export default function CollectionField({ col, value, recordId, readOnly = false }) {
   const toast = useToast()
   const itemModel = col.itemModel
   const [items, setItems] = useState(Array.isArray(value) ? value : [])
-  const [dialog, setDialog] = useState(null)   // { mode, item }
-  const [viewItem, setViewItem] = useState(null) // read-only detail dialog
+  const [dialog, setDialog] = useState(null)
+  const [viewItem, setViewItem] = useState(null)
   const [deleting, setDeleting] = useState(null)
   const label = col.formLabel ?? col.headerName ?? col.field
   const noun = itemModel.title.toLowerCase()
 
-  // Formik reinitializes after the detail loads (and again when switching records),
-  // so re-seed the local list from the incoming value. Local add/edit/delete don't
-  // touch `value`, so this never clobbers pending changes.
+  // Formik reinitializes after the detail loads, so re-seed from the incoming
+  // value. Local add/edit/delete don't touch `value`, so pending changes survive.
   useEffect(() => { setItems(Array.isArray(value) ? value : []) }, [value])
 
   if (!recordId) {
@@ -47,8 +43,7 @@ export default function CollectionField({ col, value, recordId, readOnly = false
     catch (e) { toast.error(e) } finally { setDeleting(null) }
   }
   const renderCard = col.renderCard || defaultCard
-  // A card is clickable when the model supplies a detail renderer — clicking opens
-  // a read-only dialog showing the full item (profile, photos, certificates, …).
+  // A card is clickable only when the model supplies a detail renderer.
   const renderDetail = col.renderDetail
   const clickable = !!renderDetail
 
@@ -128,14 +123,14 @@ function ItemDialog({ model, mode, item, parentId, onClose, onSaved }) {
     <Dialog open onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>{isNew ? `Add ${model.title.toLowerCase()}` : `Edit ${model.title.toLowerCase()}`}</DialogTitle>
       <DialogContent dividers>
-        <ModelForm model={model} values={formik.values} errors={formik.errors} touched={formik.touched}
+        <ModelForm bare model={model} values={formik.values} errors={formik.errors} touched={formik.touched}
           showAllErrors={formik.submitCount > 0}
           onChange={(f, v) => formik.setFieldValue(f, v)} onBlur={(f) => formik.setFieldTouched(f, true)} />
       </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button onClick={onClose} disabled={formik.isSubmitting}>Cancel</Button>
-        <Button variant="contained" onClick={formik.submitForm} disabled={formik.isSubmitting}>
-          {formik.isSubmitting ? <CircularProgress size={18} /> : 'Save'}
+      <DialogActions sx={{ px: 3, pb: 2.5, gap: 1 }}>
+        <Button onClick={onClose} disabled={formik.isSubmitting} color="inherit" sx={{ color: 'text.secondary' }}>Cancel</Button>
+        <Button variant="contained" onClick={formik.submitForm} disabled={formik.isSubmitting} sx={{ minWidth: 88 }}>
+          {formik.isSubmitting ? <CircularProgress size={18} color="inherit" /> : 'Save'}
         </Button>
       </DialogActions>
     </Dialog>

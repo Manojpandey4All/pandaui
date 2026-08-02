@@ -6,15 +6,12 @@ import {
 import ModelForm from './ModelForm.jsx'
 import { useCrud } from '../context/ModelKitProvider.jsx'
 
-// ─── ModelDialog ──────────────────────────────────────────────────────────────
-// Opens on grid row double-click. Generates a Formik + Yup form from the model.
-// model.loadDetail = true → fetch the full record by id first (list rows may be
-// partial). Otherwise the row is used as-is. model.editable = false → read-only
-// (Close button); model.formActions renders extra buttons either way.
-
+// Modal alternative to ModelPage, for apps that prefer editing in place.
+// model.loadDetail = true fetches the full record first (list rows may be
+// partial); model.editable = false makes it read-only.
 export default function ModelDialog({ model, row, onClose, onRefresh }) {
   const qc = useQueryClient()
-  const { load, save } = useCrud()
+  const { load, save } = useCrud(model)
   const wantDetail = model.loadDetail && !!row?.id
 
   const { data: fullRow, isLoading } = useQuery({
@@ -35,15 +32,12 @@ export default function ModelDialog({ model, row, onClose, onRefresh }) {
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       try {
         const isNew = values.id == null
-        // Model may declare custom persistence (non-REST endpoints); else the
-        // provider's crud.save() (POST create / PUT update).
         if (model.save) await model.save(model.serialize(values), { isNew, raw: values })
         else await save(model.api, model.serialize(values))
         await qc.invalidateQueries({ queryKey: [model.api] })
         onClose()
       } catch (err) {
-        const msg = err?.message ?? 'Save failed'
-        setFieldError('_form', msg)
+        setFieldError('_form', err?.message ?? 'Save failed')
       } finally {
         setSubmitting(false)
       }
@@ -56,14 +50,15 @@ export default function ModelDialog({ model, row, onClose, onRefresh }) {
   return (
     <Dialog open={!!row} onClose={onClose} maxWidth="md" fullWidth
       PaperProps={{ sx: { borderRadius: 3 } }}>
-      <DialogTitle sx={{ fontWeight: 700 }}>{model.getDialogTitle(source)}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>{model.getDialogTitle(source)}</DialogTitle>
       <DialogContent dividers sx={{ bgcolor: 'background.default' }}>
         {wantDetail && isLoading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}><CircularProgress /></Box>
+          <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}><CircularProgress size={26} /></Box>
         ) : (
           <>
             {formik.errors._form && <Alert severity="error" sx={{ mb: 2 }}>{formik.errors._form}</Alert>}
             <ModelForm
+              bare
               model={model}
               values={formik.values}
               errors={formik.errors}
@@ -75,13 +70,15 @@ export default function ModelDialog({ model, row, onClose, onRefresh }) {
           </>
         )}
       </DialogContent>
-      <DialogActions sx={{ px: 3, py: 1.5 }}>
-        <Button onClick={onClose} disabled={formik.isSubmitting}>{model.editable ? 'Cancel' : 'Close'}</Button>
+      <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+        <Button onClick={onClose} disabled={formik.isSubmitting} color="inherit" sx={{ color: 'text.secondary' }}>
+          {model.editable ? 'Cancel' : 'Close'}
+        </Button>
         {model.editable && (
           <Button variant="contained" onClick={formik.submitForm}
             disabled={formik.isSubmitting || (wantDetail && isLoading)}
-            startIcon={formik.isSubmitting ? <CircularProgress size={16} /> : null}>
-            {formik.isSubmitting ? 'Saving…' : 'Save'}
+            sx={{ minWidth: 96 }}>
+            {formik.isSubmitting ? <CircularProgress size={18} color="inherit" /> : 'Save'}
           </Button>
         )}
         {FormActions && <FormActions row={source} onClose={onClose} onRefresh={onRefresh} />}

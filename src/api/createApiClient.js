@@ -1,17 +1,8 @@
 import axios from 'axios'
 
-// ─── createApiClient ──────────────────────────────────────────────────────────
-// An axios instance with the conventions the framework expects:
-//   • bearer token from storage on every request
-//   • responses unwrapped to the body (`res.data`), so callers see
-//     { success, data, pagination?, combos? } rather than an Axios response
-//   • errors normalised to a plain { message, code? } — never an Axios error
-//   • one silent refresh + retry on 401, then sign-out
-//
-//   export const adminApi = createApiClient({ baseURL: '/api/admin' })
-//
-// Bring your own auth by passing `tokens` (any object with the same shape) or
-// skip refresh entirely by omitting `refresh`.
+// An axios instance with the conventions the framework expects: bearer token on
+// every request, responses unwrapped to the body, errors normalised to a plain
+// { message, code? }, and one silent refresh + retry on 401 before sign-out.
 
 export function createTokenStore({
   accessKey = 'mk_access',
@@ -84,8 +75,8 @@ export function createApiClient({
         tokens.clear()
         onUnauthorized?.()
       }
-      // Backends following the { success:false, error:{ code, message } } shape
-      // get their error surfaced verbatim — that is what toast.error() renders.
+      // { success:false, error:{ code, message } } is surfaced verbatim — that
+      // object is what toast.error() renders.
       if (err.response?.data?.error) return Promise.reject(err.response.data.error)
       if (err.code === 'ECONNABORTED') return Promise.reject({ message: 'Request timed out. Check your connection.' })
       return Promise.reject({ message: err.message || 'Network error' })
@@ -95,7 +86,7 @@ export function createApiClient({
   return instance
 }
 
-// Multipart helper — lets the browser set the boundary, allows a longer timeout.
+// Lets the browser set the multipart boundary, and allows a longer timeout.
 export const multipart = {
   headers: { 'Content-Type': 'multipart/form-data' },
   timeout: 120000,

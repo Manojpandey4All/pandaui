@@ -15,17 +15,13 @@ import CropDialog from './CropDialog.jsx'
 const INPUT_TYPE = { email: 'email', number: 'number', date: 'date', datetime: 'datetime-local' }
 const SHRINK_LABEL_TYPES = new Set(['date', 'datetime'])
 
-// ── Image upload field ────────────────────────────────────────────────────────
-// col.upload(file, recordId) => Promise<url>. Uploads persist immediately (record
-// must exist first), then the returned URL updates the preview + value.
-// col.imageVariant: 'avatar' (default, rounded thumb + camera badge) | 'cover'
-// (wide banner). Clicking the image opens the file picker — no separate button.
+// col.upload(file, recordId) => Promise<url>. Uploads persist immediately, so the
+// record must exist first. col.imageVariant: 'avatar' (default) | 'cover'.
 function ImageField({ col, value, label, disabled, recordId, onChange }) {
   const toast = useToast()
   const [busy, setBusy] = useState(false)
-  const [cropSrc, setCropSrc] = useState(null)   // object URL awaiting crop
+  const [cropSrc, setCropSrc] = useState(null)
   const variant = col.imageVariant || 'avatar'
-  // Crop aspect: square logo by default, wide for covers; overridable per column.
   const aspect = col.aspect ?? (variant === 'cover' ? 16 / 6 : 1)
 
   const pick = (e) => {
@@ -34,7 +30,7 @@ function ImageField({ col, value, label, disabled, recordId, onChange }) {
     if (!file) return
     if (!recordId) { toast.error('Save the record first, then upload a photo.'); return }
     if (!col.upload) { toast.error('No upload handler configured.'); return }
-    setCropSrc(URL.createObjectURL(file))   // open the crop dialog
+    setCropSrc(URL.createObjectURL(file))
   }
 
   const upload = async (file) => {
@@ -97,11 +93,9 @@ function ImageField({ col, value, label, disabled, recordId, onChange }) {
   )
 }
 
-// ── Gallery field ─────────────────────────────────────────────────────────────
-// Multi-image companion to ImageField. Value is the record's gallery array
-// ([{ id, imageUrl }]); uploads and deletes persist immediately (record must
-// exist first) and the local list is updated in place — no page reload.
-//   col.upload(file, recordId)  => Promise<{ id, url }>
+// Multi-image companion to ImageField. Value is [{ id, imageUrl }]; uploads and
+// deletes persist immediately and update the local list in place.
+//   col.upload(file, recordId) => Promise<{ id, url }>
 //   col.onDelete(imageId, recordId) => Promise
 function GalleryField({ col, value, label, disabled, recordId, onChange }) {
   const toast = useToast()
@@ -178,10 +172,8 @@ function GalleryField({ col, value, label, disabled, recordId, onChange }) {
   )
 }
 
-// ── Time field ────────────────────────────────────────────────────────────────
-// The DB stores 12-hour strings ("9:00 AM") because that's what the booking-slot
-// generator parses, but the native picker speaks 24-hour "HH:MM". Convert at this
-// boundary so the model and the API keep the single 12-hour format.
+// The native time picker speaks 24-hour "HH:MM" while the stored format is
+// 12-hour ("9:00 AM"), so convert at this boundary and keep one format outside it.
 const to24 = (v) => {
   const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(v ?? '').trim())
   if (!m) return ''
@@ -200,14 +192,10 @@ const to12 = (v) => {
   return `${display}:${m[2]} ${period}`
 }
 
-// ── Lookup select ─────────────────────────────────────────────────────────────
-// A select whose options come from the Lookup tables rather than a hardcoded
-// array (CLAUDE.md red line #7). Declare it as:
-//   { field: 'businessType', type: 'lookup', lookupKey: 'BusinessType' }
-// By default the lookup's `value` is both stored and shown. Set `useCode: true`
-// to store the lookup's `code` instead and show `value` as the label — for
-// combos whose stored form is a machine value (e.g. PricingUnit: night/"Per night").
-// Values are cached per key for the session — the list is small and changes rarely.
+// A select whose options come from the app's lookup source rather than a
+// hardcoded array: { field: 'type', type: 'lookup', lookupKey: 'BusinessType' }.
+// `value` is stored and shown by default; `useCode: true` stores `code` instead
+// and shows `value`. Cached per key for the session.
 const lookupCache = new Map()
 function LookupField({ col, value, onChange, onBlur, label, disabled, error }) {
   const toast = useToast()
@@ -223,8 +211,7 @@ function LookupField({ col, value, onChange, onBlur, label, disabled, error }) {
       .then((r) => {
         const list = (r?.data ?? r ?? [])
           .map((i) => ({ value: col.useCode ? i.code : i.value, label: i.value }))
-          // A code-backed combo entry with no code can't be stored — skip it
-          // rather than submitting an empty value.
+          // An entry with no storable value would submit an empty string.
           .filter((o) => o.value != null && o.value !== '')
         lookupCache.set(cacheKey, list)
         if (alive) setOptions(list)
@@ -234,11 +221,9 @@ function LookupField({ col, value, onChange, onBlur, label, disabled, error }) {
   }, [cacheKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const loading = options === null
-  // Keep a value that isn't in the list selectable, so legacy free-text types
-  // (e.g. "Veterinary" from an old import) aren't silently wiped on save. The
-  // option's own label is always just the raw value — never mutated once the
-  // list loads — so the displayed text doesn't change/grow under the user;
-  // the "not in list" hint lives in the helper text instead.
+  // A value that isn't in the list stays selectable, so a legacy free-text value
+  // isn't silently wiped on save. The hint lives in the helper text so the
+  // displayed label never changes under the user.
   const list = options ?? []
   const notInList = value && !list.some((o) => o.value === value)
   const extra = notInList ? [{ value, label: value }] : []
@@ -257,11 +242,7 @@ function LookupField({ col, value, onChange, onBlur, label, disabled, error }) {
   )
 }
 
-// ── Multi-select lookup ───────────────────────────────────────────────────────
-// Same source as LookupField but the value is an array. Declared as:
-//   { field: 'events', type: 'multilookup', lookupKey: 'AlertEvent', useCode: true }
-// Renders checkboxes with the lookup's `value` as the label; stores `code` when
-// `useCode` is set (the machine value the backend matches on).
+// Same source as LookupField, but the value is an array rendered as checkboxes.
 function MultiLookupField({ col, value, onChange, label, disabled, error }) {
   const toast = useToast()
   const getLookupValues = useLookupSource()
@@ -314,9 +295,8 @@ function MultiLookupField({ col, value, onChange, label, disabled, error }) {
   )
 }
 
-// ── Live preview ──────────────────────────────────────────────────────────────
-// Renders whatever the sibling fields currently hold, via a server round-trip so
-// the preview uses the same rendering code as a real send. Declared as:
+// Renders whatever the sibling fields currently hold through a server round-trip,
+// so the preview uses the same code path as the real thing:
 //   { field: '__preview__', type: 'preview', preview: (values) => Promise<{subject, html}> }
 function PreviewField({ col, values, label }) {
   const [result, setResult] = useState(null)
@@ -348,8 +328,8 @@ function PreviewField({ col, values, label }) {
             <Typography variant="caption" color="text.secondary">Subject</Typography>
             <Typography variant="body2" fontWeight={600}>{result.subject}</Typography>
           </Box>
-          {/* Admin-authored HTML, rendered so the format can be checked before
-              it goes to a real inbox. Same trust level as the rest of the panel. */}
+          {/* Server-rendered HTML from the app's own preview endpoint — same
+              trust level as the rest of the admin panel. */}
           <Box sx={{ p: 2, bgcolor: '#fff', color: '#000', overflowX: 'auto' }}
             dangerouslySetInnerHTML={{ __html: result.html }} />
         </Box>
@@ -416,10 +396,8 @@ export default function FormField({ col, value, values, onChange, onBlur, error,
   const label = col.formLabel ?? col.headerName ?? col.field
   const disabled = !!col.readOnly || !!readOnly
 
-  // App-registered types are checked first, so an app can add new types
-  // (offdays, blocks, richtext, …) and override a built-in with the same call.
-  // Every prop the built-ins use is passed, so a custom field takes only what
-  // it needs.
+  // Registered types are resolved before the built-ins, so registerFieldType()
+  // can override one that ships here.
   const Custom = getFieldComponent(col.type)
   if (Custom) {
     return (

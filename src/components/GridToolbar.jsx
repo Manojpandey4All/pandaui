@@ -1,41 +1,66 @@
 import { useState, useEffect } from 'react'
-import { TextField, MenuItem, Stack, InputAdornment } from '@mui/material'
+import { TextField, MenuItem, Stack, InputAdornment, Button, IconButton } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
+import CloseIcon from '@mui/icons-material/Close'
 
-// Standalone filter bar rendered ABOVE the grid (not as a DataGrid toolbar slot —
-// that remounted on every keystroke and dropped focus). Config from model.customFilters:
+// Rendered above the grid rather than in a DataGrid toolbar slot — that slot
+// remounts on every keystroke and drops focus.
 //   { type: 'search', field, placeholder? }
 //   { type: 'select', field, label, options:[{value,label}], minWidth? }
-
-// Debounced search so we don't refetch on every keystroke.
 function SearchFilter({ filter, value, onChange }) {
   const [text, setText] = useState(value ?? '')
   useEffect(() => { setText(value ?? '') }, [value])
+  // Debounced so a refetch doesn't fire on every keystroke.
   useEffect(() => {
     const t = setTimeout(() => { if (text !== (value ?? '')) onChange(filter.field, text) }, 350)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text])
+
   return (
-    <TextField size="small" placeholder={filter.placeholder ?? 'Search…'} value={text}
+    <TextField
+      size="small"
+      placeholder={filter.placeholder ?? 'Search…'}
+      value={text}
       onChange={(e) => setText(e.target.value)}
-      InputProps={{ startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> }}
-      sx={{ minWidth: 260 }} />
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <SearchIcon sx={{ fontSize: 18, color: 'text.disabled' }} />
+          </InputAdornment>
+        ),
+        endAdornment: text ? (
+          <InputAdornment position="end">
+            <IconButton size="small" onClick={() => setText('')} edge="end">
+              <CloseIcon sx={{ fontSize: 15 }} />
+            </IconButton>
+          </InputAdornment>
+        ) : null,
+      }}
+      sx={{ minWidth: 260, flexGrow: { xs: 1, sm: 0 } }}
+    />
   )
 }
 
-export default function GridToolbar({ filters = [], filterValues = {}, onFilterChange, combos = {} }) {
+export default function GridToolbar({ filters = [], filterValues = {}, onFilterChange, onClear, combos = {} }) {
   if (!filters.length) return null
+  const active = filters.some((f) => {
+    const v = filterValues[f.field]
+    return v !== undefined && v !== null && v !== ''
+  })
+
   return (
-    <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+    <Stack
+      direction="row" spacing={1.25} flexWrap="wrap" useFlexGap alignItems="center"
+      sx={{ px: 2, py: 1.75, borderBottom: '1px solid', borderColor: 'divider' }}
+    >
       {filters.map((filter) => {
         if (filter.type === 'search') {
           return <SearchFilter key={filter.field} filter={filter} value={filterValues[filter.field]} onChange={onFilterChange} />
         }
         if (filter.type === 'select') {
-          // optionsFromCombo pulls its choices from the model's `combos` (a Lookup
-          // key fetched inline on the same list request) instead of a static array —
-          // used for admin-managed value sets like pet types.
+          // optionsFromCombo pulls choices from the model's `combos` — a lookup key
+          // fetched inline on the list request — instead of a static array.
           const options = filter.optionsFromCombo
             ? (combos[filter.optionsFromCombo] || []).map((v) => ({ value: v.value, label: v.value }))
             : filter.options
@@ -50,6 +75,11 @@ export default function GridToolbar({ filters = [], filterValues = {}, onFilterC
         }
         return null
       })}
+      {active && onClear && (
+        <Button size="small" color="inherit" onClick={onClear} sx={{ color: 'text.secondary', ml: 'auto' }}>
+          Clear filters
+        </Button>
+      )}
     </Stack>
   )
 }
