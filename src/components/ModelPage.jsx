@@ -59,21 +59,22 @@ export default function ModelPage({ model, id: idProp, basePath, onClose }) {
       {/* `top` clears a fixed AppBar (56px mobile / 64px desktop) — at top:0 this
           bar scrolls under it and hides Save until the user scrolls back up. */}
       <Stack
-        direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={1.5}
+        direction="row"
         sx={(t) => ({
+          alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5,
           position: 'sticky', top: { xs: 56, sm: 64 }, zIndex: 2, py: 2, mb: 2.5,
           borderBottom: '1px solid', borderColor: 'divider',
           bgcolor: alpha(t.palette.background.default, 0.85),
           backdropFilter: 'blur(8px)',
         })}
       >
-        <Stack direction="row" alignItems="center" spacing={1.5} sx={{ minWidth: 0 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
           <IconButton onClick={goBack} size="small"
             sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
             <ArrowBack sx={{ fontSize: 18 }} />
           </IconButton>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.2 }}>
               {model.title}
             </Typography>
             <Typography variant="h6" noWrap sx={{ fontWeight: 700, letterSpacing: '-0.02em' }}>
@@ -81,7 +82,7 @@ export default function ModelPage({ model, id: idProp, basePath, onClose }) {
             </Typography>
           </Box>
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           {FormActions && <FormActions row={source} onClose={goBack} onRefresh={refetch} />}
           <Button onClick={goBack} disabled={formik.isSubmitting} color="inherit"
             sx={{ color: 'text.secondary' }}>Cancel</Button>

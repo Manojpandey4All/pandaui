@@ -395,7 +395,14 @@ function Ue({ filter: e, value: t, onChange: n }) {
 		placeholder: e.placeholder ?? "Search…",
 		value: i,
 		onChange: (e) => o(e.target.value),
-		InputProps: {
+		sx: {
+			minWidth: 260,
+			flexGrow: {
+				xs: 1,
+				sm: 0
+			}
+		},
+		slotProps: { input: {
 			startAdornment: /* @__PURE__ */ I(T, {
 				position: "start",
 				children: /* @__PURE__ */ I(me, { sx: {
@@ -412,14 +419,7 @@ function Ue({ filter: e, value: t, onChange: n }) {
 					children: /* @__PURE__ */ I(he, { sx: { fontSize: 15 } })
 				})
 			}) : null
-		},
-		sx: {
-			minWidth: 260,
-			flexGrow: {
-				xs: 1,
-				sm: 0
-			}
-		}
+		} }
 	});
 }
 function We({ filters: e = [], filterValues: t = {}, onFilterChange: n, onClear: r, combos: i = {} }) {
@@ -431,10 +431,10 @@ function We({ filters: e = [], filterValues: t = {}, onFilterChange: n, onClear:
 	return /* @__PURE__ */ L(N, {
 		direction: "row",
 		spacing: 1.25,
-		flexWrap: "wrap",
 		useFlexGap: !0,
-		alignItems: "center",
 		sx: {
+			flexWrap: "wrap",
+			alignItems: "center",
 			px: 2,
 			py: 1.75,
 			borderBottom: "1px solid",
@@ -488,13 +488,15 @@ function Ge({ title: e, subtitle: t, action: n }) {
 			xs: "column",
 			sm: "row"
 		},
-		alignItems: {
-			xs: "stretch",
-			sm: "center"
+		sx: {
+			alignItems: {
+				xs: "stretch",
+				sm: "center"
+			},
+			justifyContent: "space-between",
+			gap: 2,
+			mb: 2.5
 		},
-		justifyContent: "space-between",
-		gap: 2,
-		sx: { mb: 2.5 },
 		children: [/* @__PURE__ */ L(c, {
 			sx: { minWidth: 0 },
 			children: [/* @__PURE__ */ I(F, {
@@ -506,8 +508,10 @@ function Ge({ title: e, subtitle: t, action: n }) {
 				children: e
 			}), t && /* @__PURE__ */ I(F, {
 				variant: "body2",
-				color: "text.secondary",
-				sx: { mt: .25 },
+				sx: {
+					color: "text.secondary",
+					mt: .25
+				},
 				children: t
 			})]
 		}), n]
@@ -527,17 +531,17 @@ function Ke({ label: e = "Loading…" }) {
 			thickness: 4
 		}), /* @__PURE__ */ I(F, {
 			variant: "body2",
-			color: "text.secondary",
+			sx: { color: "text.secondary" },
 			children: e
 		})]
 	});
 }
 function qe({ message: e = "Nothing here yet.", hint: t }) {
 	return /* @__PURE__ */ L(N, {
-		alignItems: "center",
-		justifyContent: "center",
 		spacing: 1,
 		sx: {
+			alignItems: "center",
+			justifyContent: "center",
 			py: 6,
 			px: 3,
 			textAlign: "center"
@@ -562,7 +566,7 @@ function qe({ message: e = "Nothing here yet.", hint: t }) {
 			}),
 			t && /* @__PURE__ */ I(F, {
 				variant: "caption",
-				color: "text.secondary",
+				sx: { color: "text.secondary" },
 				children: t
 			})
 		]
@@ -592,7 +596,7 @@ var Je = {
 function Ye({ value: e, size: t = "small" }) {
 	if (e == null || e === "") return /* @__PURE__ */ I(F, {
 		variant: "body2",
-		color: "text.disabled",
+		sx: { color: "text.disabled" },
 		children: "—"
 	});
 	let n = Je[String(e).toLowerCase()] || "default";
@@ -619,10 +623,10 @@ function Xe({ open: e, title: t, message: n, confirmLabel: r = "Confirm", danger
 		onClose: s ? void 0 : o,
 		maxWidth: "xs",
 		fullWidth: !0,
-		PaperProps: { sx: {
+		slotProps: { paper: { sx: {
 			borderRadius: 3,
 			p: .5
-		} },
+		} } },
 		children: [
 			/* @__PURE__ */ I(y, {
 				sx: {
@@ -673,9 +677,11 @@ function Ze({ onRefresh: e, rowCount: t, label: n }) {
 		},
 		children: [/* @__PURE__ */ L(N, {
 			direction: "row",
-			alignItems: "center",
 			spacing: .5,
-			sx: { pl: 1 },
+			sx: {
+				alignItems: "center",
+				pl: 1
+			},
 			children: [/* @__PURE__ */ I(ee, {
 				title: "Refresh",
 				children: /* @__PURE__ */ I(w, {
@@ -697,7 +703,7 @@ function Ze({ onRefresh: e, rowCount: t, label: n }) {
 				})
 			}), /* @__PURE__ */ L(F, {
 				variant: "caption",
-				color: "text.secondary",
+				sx: { color: "text.secondary" },
 				children: [
 					t,
 					" ",
@@ -805,8 +811,10 @@ function $e({ model: e, basePath: t, onOpen: n, onNew: r }) {
 			direction: "row",
 			spacing: .25,
 			className: "rowActions",
-			justifyContent: "flex-end",
-			sx: { width: "100%" },
+			sx: {
+				justifyContent: "flex-end",
+				width: "100%"
+			},
 			children: [
 				Y && /* @__PURE__ */ I(Y, {
 					row: e,
@@ -983,7 +991,7 @@ function et({ col: e, value: t, recordId: n, readOnly: i = !1 }) {
 		p(Array.isArray(t) ? t : []);
 	}, [t]), !n) return /* @__PURE__ */ L(F, {
 		variant: "caption",
-		color: "text.secondary",
+		sx: { color: "text.secondary" },
 		children: [
 			D,
 			": save the record first to manage ",
@@ -1011,9 +1019,11 @@ function et({ col: e, value: t, recordId: n, readOnly: i = !1 }) {
 	return /* @__PURE__ */ L(c, { children: [
 		/* @__PURE__ */ L(N, {
 			direction: "row",
-			justifyContent: "space-between",
-			alignItems: "center",
-			sx: { mb: 1 },
+			sx: {
+				justifyContent: "space-between",
+				alignItems: "center",
+				mb: 1
+			},
 			children: [/* @__PURE__ */ L(F, {
 				variant: "subtitle2",
 				children: [
@@ -1034,7 +1044,7 @@ function et({ col: e, value: t, recordId: n, readOnly: i = !1 }) {
 		}),
 		f.length === 0 && /* @__PURE__ */ L(F, {
 			variant: "body2",
-			color: "text.secondary",
+			sx: { color: "text.secondary" },
 			children: [
 				"No ",
 				O,
@@ -1064,8 +1074,10 @@ function et({ col: e, value: t, recordId: n, readOnly: i = !1 }) {
 						},
 						children: /* @__PURE__ */ L(N, {
 							direction: "row",
-							justifyContent: "space-between",
-							alignItems: "flex-start",
+							sx: {
+								justifyContent: "space-between",
+								alignItems: "flex-start"
+							},
 							children: [j(t), !i && /* @__PURE__ */ L(N, {
 								direction: "row",
 								children: [/* @__PURE__ */ I(w, {
@@ -1135,7 +1147,7 @@ function tt(e) {
 	return /* @__PURE__ */ L(N, {
 		direction: "row",
 		spacing: 1.5,
-		alignItems: "center",
+		sx: { alignItems: "center" },
 		children: [/* @__PURE__ */ I(s, {
 			src: e.photoUrl || void 0,
 			sx: {
@@ -1145,11 +1157,11 @@ function tt(e) {
 			children: (e.name || "?").charAt(0)
 		}), /* @__PURE__ */ L(c, { children: [/* @__PURE__ */ I(F, {
 			variant: "body2",
-			fontWeight: 600,
+			sx: { fontWeight: 600 },
 			children: e.name || `#${e.id}`
 		}), t && /* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.secondary",
+			sx: { color: "text.secondary" },
 			children: t
 		})] })]
 	});
@@ -1243,8 +1255,8 @@ function rt({ col: e, value: t, onChange: n, label: r, disabled: i, height: o = 
 	return /* @__PURE__ */ L(c, { children: [
 		r && /* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.secondary",
 			sx: {
+				color: "text.secondary",
 				display: "block",
 				mb: .5
 			},
@@ -1358,14 +1370,14 @@ function at({ src: e, aspect: n = 1, onCancel: r, onCropped: i }) {
 			}), /* @__PURE__ */ L(N, {
 				direction: "row",
 				spacing: 2,
-				alignItems: "center",
 				sx: {
+					alignItems: "center",
 					px: 3,
 					py: 2
 				},
 				children: [/* @__PURE__ */ I(F, {
 					variant: "caption",
-					color: "text.secondary",
+					sx: { color: "text.secondary" },
 					children: "Zoom"
 				}), /* @__PURE__ */ I(j, {
 					min: 1,
@@ -1449,8 +1461,8 @@ function ct({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 	return h === "cover" ? /* @__PURE__ */ L(c, { children: [
 		/* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.secondary",
 			sx: {
+				color: "text.secondary",
 				display: "block",
 				mb: 1
 			},
@@ -1478,9 +1490,11 @@ function ct({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 				"&:hover": { borderColor: r ? "divider" : "primary.main" }
 			},
 			children: [u ? /* @__PURE__ */ I(m, { size: 22 }) : !t && /* @__PURE__ */ L(N, {
-				alignItems: "center",
 				spacing: .5,
-				sx: { color: "text.disabled" },
+				sx: {
+					alignItems: "center",
+					color: "text.disabled"
+				},
 				children: [/* @__PURE__ */ I(G, {}), /* @__PURE__ */ I(F, {
 					variant: "caption",
 					children: "Upload cover"
@@ -1491,8 +1505,8 @@ function ct({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 	] }) : /* @__PURE__ */ L(c, { children: [
 		/* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.secondary",
 			sx: {
+				color: "text.secondary",
 				display: "block",
 				mb: 1
 			},
@@ -1574,12 +1588,14 @@ function lt({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 	return /* @__PURE__ */ L(c, { children: [
 		/* @__PURE__ */ L(N, {
 			direction: "row",
-			alignItems: "center",
-			justifyContent: "space-between",
-			sx: { mb: 1 },
+			sx: {
+				alignItems: "center",
+				justifyContent: "space-between",
+				mb: 1
+			},
 			children: [/* @__PURE__ */ L(F, {
 				variant: "caption",
-				color: "text.secondary",
+				sx: { color: "text.secondary" },
 				children: [
 					n,
 					" (",
@@ -1599,7 +1615,7 @@ function lt({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 					l ? /* @__PURE__ */ I(m, { size: 14 }) : /* @__PURE__ */ I(G, { sx: { fontSize: 18 } }),
 					/* @__PURE__ */ I(F, {
 						variant: "caption",
-						fontWeight: 600,
+						sx: { fontWeight: 600 },
 						children: "Add photos"
 					}),
 					/* @__PURE__ */ I("input", {
@@ -1615,7 +1631,7 @@ function lt({ col: e, value: t, label: n, disabled: r, recordId: i, onChange: o 
 		}),
 		d.length === 0 && /* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.disabled",
+			sx: { color: "text.disabled" },
 			children: "No photos yet — you can select several at once."
 		}),
 		/* @__PURE__ */ I(c, {
@@ -1743,8 +1759,8 @@ function pt({ col: e, value: t, onChange: n, label: i, disabled: o, error: s }) 
 		children: [
 			/* @__PURE__ */ I(F, {
 				variant: "caption",
-				color: "text.secondary",
 				sx: {
+					color: "text.secondary",
 					display: "block",
 					mb: .5
 				},
@@ -1752,12 +1768,12 @@ function pt({ col: e, value: t, onChange: n, label: i, disabled: o, error: s }) 
 			}),
 			m === null && /* @__PURE__ */ I(F, {
 				variant: "caption",
-				color: "text.disabled",
+				sx: { color: "text.disabled" },
 				children: "Loading…"
 			}),
 			m !== null && _.length === 0 && /* @__PURE__ */ L(F, {
 				variant: "caption",
-				color: "text.disabled",
+				sx: { color: "text.disabled" },
 				children: [
 					"No options configured — add values under Lookups → ",
 					d,
@@ -1792,12 +1808,14 @@ function mt({ col: e, values: t, label: n }) {
 	return /* @__PURE__ */ L(c, { children: [
 		/* @__PURE__ */ L(N, {
 			direction: "row",
-			alignItems: "center",
 			spacing: 1,
-			sx: { mb: 1 },
+			sx: {
+				alignItems: "center",
+				mb: 1
+			},
 			children: [/* @__PURE__ */ I(F, {
 				variant: "caption",
-				color: "text.secondary",
+				sx: { color: "text.secondary" },
 				children: n
 			}), /* @__PURE__ */ I(c, {
 				component: "button",
@@ -1848,11 +1866,11 @@ function mt({ col: e, values: t, label: n }) {
 				},
 				children: [/* @__PURE__ */ I(F, {
 					variant: "caption",
-					color: "text.secondary",
+					sx: { color: "text.secondary" },
 					children: "Subject"
 				}), /* @__PURE__ */ I(F, {
 					variant: "body2",
-					fontWeight: 600,
+					sx: { fontWeight: 600 },
 					children: r.subject
 				})]
 			}), /* @__PURE__ */ I(c, {
@@ -1867,7 +1885,7 @@ function mt({ col: e, values: t, label: n }) {
 		}),
 		!r && !o && !l && /* @__PURE__ */ I(F, {
 			variant: "caption",
-			color: "text.disabled",
+			sx: { color: "text.disabled" },
 			children: "Renders the subject and body above against sample data — nothing is sent."
 		})
 	] });
@@ -1880,7 +1898,7 @@ var ht = {
 		type: "time",
 		value: ut(t),
 		disabled: a,
-		InputLabelProps: { shrink: !0 },
+		slotProps: { inputLabel: { shrink: !0 } },
 		onChange: (t) => n(e.field, dt(t.target.value)),
 		onBlur: () => r?.(e.field),
 		error: !!o,
@@ -1924,8 +1942,10 @@ var ht = {
 	disabled: a,
 	multiline: e.type === "textarea",
 	rows: e.type === "textarea" ? e.rows ?? 3 : void 0,
-	inputProps: e.type === "number" ? { step: e.step ?? "any" } : void 0,
-	InputLabelProps: st.has(e.type) ? { shrink: !0 } : void 0,
+	slotProps: {
+		htmlInput: e.type === "number" ? { step: e.step ?? "any" } : void 0,
+		inputLabel: st.has(e.type) ? { shrink: !0 } : void 0
+	},
 	onChange: (t) => n(e.field, t.target.value),
 	onBlur: () => r?.(e.field),
 	error: !!o,
@@ -2022,8 +2042,8 @@ function vt({ model: e, values: t, errors: n, touched: r = {}, showAllErrors: i 
 			sx: { mb: 2 },
 			children: [!d && /* @__PURE__ */ I(F, {
 				variant: "overline",
-				color: "text.secondary",
 				sx: {
+					color: "text.secondary",
 					fontWeight: 700,
 					letterSpacing: "0.06em",
 					display: "block",
@@ -2035,7 +2055,7 @@ function vt({ model: e, values: t, errors: n, touched: r = {}, showAllErrors: i 
 	}) : /* @__PURE__ */ I(C, {
 		container: !0,
 		spacing: 2.5,
-		alignItems: "stretch",
+		sx: { alignItems: "stretch" },
 		children: u.map(({ section: e, fields: t }) => /* @__PURE__ */ I(C, {
 			size: {
 				xs: 12,
@@ -2113,11 +2133,11 @@ function yt({ model: e, id: t, basePath: n, onClose: r }) {
 		children: [
 			/* @__PURE__ */ L(N, {
 				direction: "row",
-				alignItems: "center",
-				justifyContent: "space-between",
-				flexWrap: "wrap",
-				gap: 1.5,
 				sx: (e) => ({
+					alignItems: "center",
+					justifyContent: "space-between",
+					flexWrap: "wrap",
+					gap: 1.5,
 					position: "sticky",
 					top: {
 						xs: 56,
@@ -2133,9 +2153,11 @@ function yt({ model: e, id: t, basePath: n, onClose: r }) {
 				}),
 				children: [/* @__PURE__ */ L(N, {
 					direction: "row",
-					alignItems: "center",
 					spacing: 1.5,
-					sx: { minWidth: 0 },
+					sx: {
+						alignItems: "center",
+						minWidth: 0
+					},
 					children: [/* @__PURE__ */ I(w, {
 						onClick: g,
 						size: "small",
@@ -2149,8 +2171,8 @@ function yt({ model: e, id: t, basePath: n, onClose: r }) {
 						sx: { minWidth: 0 },
 						children: [/* @__PURE__ */ I(F, {
 							variant: "caption",
-							color: "text.secondary",
 							sx: {
+								color: "text.secondary",
 								display: "block",
 								lineHeight: 1.2
 							},
@@ -2168,7 +2190,7 @@ function yt({ model: e, id: t, basePath: n, onClose: r }) {
 				}), /* @__PURE__ */ L(N, {
 					direction: "row",
 					spacing: 1,
-					alignItems: "center",
+					sx: { alignItems: "center" },
 					children: [
 						S && /* @__PURE__ */ I(S, {
 							row: b,
@@ -2297,7 +2319,7 @@ function Ct({ model: e, row: t, onClose: n, onRefresh: r }) {
 		onClose: n,
 		maxWidth: "md",
 		fullWidth: !0,
-		PaperProps: { sx: { borderRadius: 3 } },
+		slotProps: { paper: { sx: { borderRadius: 3 } } },
 		children: [
 			/* @__PURE__ */ I(y, {
 				sx: {

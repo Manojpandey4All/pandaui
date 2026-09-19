@@ -34,7 +34,7 @@ export default function ImageUploadField({ col, value, onChange, label, disabled
   return (
     <Box>
       {label && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>{label}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>{label}</Typography>
       )}
       {value ? (
         <Box sx={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>

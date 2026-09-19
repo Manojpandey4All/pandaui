@@ -49,7 +49,7 @@ export default function ModelDialog({ model, row, onClose, onRefresh }) {
 
   return (
     <Dialog open={!!row} onClose={onClose} maxWidth="md" fullWidth
-      PaperProps={{ sx: { borderRadius: 3 } }}>
+      slotProps={{ paper: { sx: { borderRadius: 3 } } }}>
       <DialogTitle sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>{model.getDialogTitle(source)}</DialogTitle>
       <DialogContent dividers sx={{ bgcolor: 'background.default' }}>
         {wantDetail && isLoading ? (

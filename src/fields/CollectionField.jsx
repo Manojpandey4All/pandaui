@@ -29,7 +29,7 @@ export default function CollectionField({ col, value, recordId, readOnly = false
   useEffect(() => { setItems(Array.isArray(value) ? value : []) }, [value])
 
   if (!recordId) {
-    return <Typography variant="caption" color="text.secondary">{label}: save the record first to manage {noun}s.</Typography>
+    return <Typography variant="caption" sx={{ color: 'text.secondary' }}>{label}: save the record first to manage {noun}s.</Typography>
   }
 
   const onSaved = (saved, mode) => {
@@ -49,11 +49,11 @@ export default function CollectionField({ col, value, recordId, readOnly = false
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+      <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
         <Typography variant="subtitle2">{label} ({items.length})</Typography>
         {!readOnly && <Button size="small" startIcon={<Add />} onClick={() => setDialog({ mode: 'add', item: null })}>Add {noun}</Button>}
       </Stack>
-      {items.length === 0 && <Typography variant="body2" color="text.secondary">No {noun}s yet.</Typography>}
+      {items.length === 0 && <Typography variant="body2" sx={{ color: 'text.secondary' }}>No {noun}s yet.</Typography>}
       <Grid container spacing={1.5}>
         {items.map((item) => (
           <Grid size={{ xs: col.cardXs ?? 12, sm: col.cardSm ?? 6 }} key={item.id}>
@@ -61,7 +61,7 @@ export default function CollectionField({ col, value, recordId, readOnly = false
               onClick={clickable ? () => setViewItem(item) : undefined}
               sx={clickable ? { cursor: 'pointer', transition: 'box-shadow .15s', '&:hover': { boxShadow: 3 } } : undefined}>
               <CardContent sx={{ pb: 1, '&:last-child': { pb: 1 } }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   {renderCard(item)}
                   {!readOnly && (
                     <Stack direction="row">
@@ -94,11 +94,11 @@ export default function CollectionField({ col, value, recordId, readOnly = false
 function defaultCard(item) {
   const bits = [item.type, item.breed, item.age != null ? `${item.age} yr` : null, item.gender].filter(Boolean).join(' · ')
   return (
-    <Stack direction="row" spacing={1.5} alignItems="center">
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
       <Avatar src={item.photoUrl || undefined} sx={{ width: 40, height: 40 }}>{(item.name || '?').charAt(0)}</Avatar>
       <Box>
-        <Typography variant="body2" fontWeight={600}>{item.name || `#${item.id}`}</Typography>
-        {bits && <Typography variant="caption" color="text.secondary">{bits}</Typography>}
+        <Typography variant="body2" sx={{ fontWeight: 600 }}>{item.name || `#${item.id}`}</Typography>
+        {bits && <Typography variant="caption" sx={{ color: 'text.secondary' }}>{bits}</Typography>}
       </Box>
     </Stack>
   )

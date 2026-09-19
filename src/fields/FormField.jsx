@@ -51,7 +51,7 @@ function ImageField({ col, value, label, disabled, recordId, onChange }) {
   if (variant === 'cover') {
     return (
       <Box>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>{label}</Typography>
+        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>{label}</Typography>
         <Box component="label" sx={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', aspectRatio: '16 / 6',
           borderRadius: 2, border: '1px dashed', borderColor: 'divider', overflow: 'hidden', position: 'relative',
@@ -61,7 +61,7 @@ function ImageField({ col, value, label, disabled, recordId, onChange }) {
         }}>
           {busy ? <CircularProgress size={22} />
             : !value && (
-              <Stack alignItems="center" spacing={0.5} sx={{ color: 'text.disabled' }}>
+              <Stack spacing={0.5} sx={{ alignItems: 'center', color: 'text.disabled' }}>
                 <PhotoCamera /><Typography variant="caption">Upload cover</Typography>
               </Stack>
             )}
@@ -74,7 +74,7 @@ function ImageField({ col, value, label, disabled, recordId, onChange }) {
 
   return (
     <Box>
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>{label}</Typography>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>{label}</Typography>
       <Box component="label" sx={{ display: 'inline-flex', position: 'relative', cursor: disabled ? 'default' : 'pointer' }}>
         <Avatar src={value || undefined} variant="rounded"
           sx={{ width: 96, height: 96, bgcolor: 'action.hover', color: 'text.disabled', border: '1px solid', borderColor: 'divider' }} />
@@ -134,18 +134,18 @@ function GalleryField({ col, value, label, disabled, recordId, onChange }) {
 
   return (
     <Box>
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-        <Typography variant="caption" color="text.secondary">{label} ({images.length})</Typography>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{label} ({images.length})</Typography>
         {!disabled && (
           <Box component="label" sx={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 0.5, color: 'primary.main' }}>
             {busy ? <CircularProgress size={14} /> : <PhotoCamera sx={{ fontSize: 18 }} />}
-            <Typography variant="caption" fontWeight={600}>Add photos</Typography>
+            <Typography variant="caption" sx={{ fontWeight: 600 }}>Add photos</Typography>
             <input hidden type="file" accept="image/*" multiple disabled={busy} onChange={pick} />
           </Box>
         )}
       </Stack>
       {images.length === 0 && (
-        <Typography variant="caption" color="text.disabled">
+        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           No photos yet — you can select several at once.
         </Typography>
       )}
@@ -273,10 +273,10 @@ function MultiLookupField({ col, value, onChange, label, disabled, error }) {
 
   return (
     <FormControl component="fieldset" error={!!error} disabled={disabled} sx={{ width: '100%' }}>
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>{label}</Typography>
-      {options === null && <Typography variant="caption" color="text.disabled">Loading…</Typography>}
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>{label}</Typography>
+      {options === null && <Typography variant="caption" sx={{ color: 'text.disabled' }}>Loading…</Typography>}
       {options !== null && list.length === 0 && (
-        <Typography variant="caption" color="text.disabled">
+        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           No options configured — add values under Lookups → {key}.
         </Typography>
       )}
@@ -312,8 +312,8 @@ function PreviewField({ col, values, label }) {
 
   return (
     <Box>
-      <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
-        <Typography variant="caption" color="text.secondary">{label}</Typography>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>{label}</Typography>
         <Box component="button" type="button" onClick={run} disabled={busy} sx={{
           border: 0, background: 'none', cursor: 'pointer', p: 0,
           color: 'primary.main', font: 'inherit', fontSize: 12, fontWeight: 600,
@@ -325,8 +325,8 @@ function PreviewField({ col, values, label }) {
       {result && (
         <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, overflow: 'hidden' }}>
           <Box sx={{ px: 2, py: 1, bgcolor: 'action.hover', borderBottom: '1px solid', borderColor: 'divider' }}>
-            <Typography variant="caption" color="text.secondary">Subject</Typography>
-            <Typography variant="body2" fontWeight={600}>{result.subject}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>Subject</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>{result.subject}</Typography>
           </Box>
           {/* Server-rendered HTML from the app's own preview endpoint — same
               trust level as the rest of the admin panel. */}
@@ -335,7 +335,7 @@ function PreviewField({ col, values, label }) {
         </Box>
       )}
       {!result && !busy && !err && (
-        <Typography variant="caption" color="text.disabled">
+        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           Renders the subject and body above against sample data — nothing is sent.
         </Typography>
       )}
@@ -349,7 +349,7 @@ const RENDERERS = {
       size="small" fullWidth label={label} type="time"
       value={to24(value)}
       disabled={disabled}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       onChange={(e) => onChange(col.field, to12(e.target.value))}
       onBlur={() => onBlur?.(col.field)}
       error={!!error}
@@ -383,8 +383,10 @@ const renderTextField = (col, value, onChange, onBlur, label, disabled, error) =
     disabled={disabled}
     multiline={col.type === 'textarea'}
     rows={col.type === 'textarea' ? (col.rows ?? 3) : undefined}
-    inputProps={col.type === 'number' ? { step: col.step ?? 'any' } : undefined}
-    InputLabelProps={SHRINK_LABEL_TYPES.has(col.type) ? { shrink: true } : undefined}
+    slotProps={{
+      htmlInput: col.type === 'number' ? { step: col.step ?? 'any' } : undefined,
+      inputLabel: SHRINK_LABEL_TYPES.has(col.type) ? { shrink: true } : undefined,
+    }}
     onChange={(e) => onChange(col.field, e.target.value)}
     onBlur={() => onBlur?.(col.field)}
     error={!!error}

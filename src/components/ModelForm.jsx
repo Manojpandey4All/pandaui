@@ -36,8 +36,7 @@ export default function ModelForm({
         {sections.map(({ section, fields }) => (
           <Box key={section} sx={{ mb: 2 }}>
             {!untitled && (
-              <Typography variant="overline" color="text.secondary"
-                sx={{ fontWeight: 700, letterSpacing: '0.06em', display: 'block', mb: 0.5 }}>
+              <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.06em', display: 'block', mb: 0.5 }}>
                 {section}
               </Typography>
             )}
@@ -49,7 +48,7 @@ export default function ModelForm({
   }
 
   return (
-    <Grid container spacing={2.5} alignItems="stretch">
+    <Grid container spacing={2.5} sx={{ alignItems: 'stretch' }}>
       {sections.map(({ section, fields }) => (
         <Grid size={{ xs: 12, md: spans[section] ?? 12 }} key={section}>
           <Paper sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', height: '100%', overflow: 'hidden' }}>
