@@ -1045,9 +1045,10 @@ function et({ col: e, value: t, recordId: n, readOnly: i = !1 }) {
 			container: !0,
 			spacing: 1.5,
 			children: f.map((t) => /* @__PURE__ */ I(C, {
-				item: !0,
-				xs: e.cardXs ?? 12,
-				sm: e.cardSm ?? 6,
+				size: {
+					xs: e.cardXs ?? 12,
+					sm: e.cardSm ?? 6
+				},
 				children: /* @__PURE__ */ I(u, {
 					variant: "outlined",
 					onClick: P ? () => S(t) : void 0,
@@ -1998,9 +1999,10 @@ function vt({ model: e, values: t, errors: n, touched: r = {}, showAllErrors: i 
 		children: e.filter(p).map((e) => {
 			let c = i || r[e.field] ? n[e.field] ?? null : null;
 			return /* @__PURE__ */ I(C, {
-				item: !0,
-				xs: e.formXs ?? 12,
-				sm: e.formSm ?? 6,
+				size: {
+					xs: e.formXs ?? 12,
+					sm: e.formSm ?? 6
+				},
 				children: /* @__PURE__ */ I(_t, {
 					col: e,
 					value: t[e.field],
@@ -2035,9 +2037,10 @@ function vt({ model: e, values: t, errors: n, touched: r = {}, showAllErrors: i 
 		spacing: 2.5,
 		alignItems: "stretch",
 		children: u.map(({ section: e, fields: t }) => /* @__PURE__ */ I(C, {
-			item: !0,
-			xs: 12,
-			md: f[e] ?? 12,
+			size: {
+				xs: 12,
+				md: f[e] ?? 12
+			},
 			children: /* @__PURE__ */ L(k, {
 				sx: {
 					borderRadius: 3,

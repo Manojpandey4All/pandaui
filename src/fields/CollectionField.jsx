@@ -56,7 +56,7 @@ export default function CollectionField({ col, value, recordId, readOnly = false
       {items.length === 0 && <Typography variant="body2" color="text.secondary">No {noun}s yet.</Typography>}
       <Grid container spacing={1.5}>
         {items.map((item) => (
-          <Grid item xs={col.cardXs ?? 12} sm={col.cardSm ?? 6} key={item.id}>
+          <Grid size={{ xs: col.cardXs ?? 12, sm: col.cardSm ?? 6 }} key={item.id}>
             <Card variant="outlined"
               onClick={clickable ? () => setViewItem(item) : undefined}
               sx={clickable ? { cursor: 'pointer', transition: 'box-shadow .15s', '&:hover': { boxShadow: 3 } } : undefined}>
