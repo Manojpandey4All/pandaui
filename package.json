@@ -25,6 +25,9 @@
     "build": "vite build",
     "prepare": "vite build || true"
   },
+  "engines": {
+    "node": "^24.11.0"
+  },
   "peerDependencies": {
     "@emotion/react": ">=11",
     "@emotion/styled": ">=11",
