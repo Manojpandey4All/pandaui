@@ -23,21 +23,23 @@ function SearchFilter({ filter, value, onChange }) {
       placeholder={filter.placeholder ?? 'Search…'}
       value={text}
       onChange={(e) => setText(e.target.value)}
-      InputProps={{
-        startAdornment: (
-          <InputAdornment position="start">
-            <SearchIcon sx={{ fontSize: 18, color: 'text.disabled' }} />
-          </InputAdornment>
-        ),
-        endAdornment: text ? (
-          <InputAdornment position="end">
-            <IconButton size="small" onClick={() => setText('')} edge="end">
-              <CloseIcon sx={{ fontSize: 15 }} />
-            </IconButton>
-          </InputAdornment>
-        ) : null,
-      }}
       sx={{ minWidth: 260, flexGrow: { xs: 1, sm: 0 } }}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon sx={{ fontSize: 18, color: 'text.disabled' }} />
+            </InputAdornment>
+          ),
+          endAdornment: text ? (
+            <InputAdornment position="end">
+              <IconButton size="small" onClick={() => setText('')} edge="end">
+                <CloseIcon sx={{ fontSize: 15 }} />
+              </IconButton>
+            </InputAdornment>
+          ) : null,
+        }
+      }}
     />
   )
 }
@@ -51,8 +53,8 @@ export default function GridToolbar({ filters = [], filterValues = {}, onFilterC
 
   return (
     <Stack
-      direction="row" spacing={1.25} flexWrap="wrap" useFlexGap alignItems="center"
-      sx={{ px: 2, py: 1.75, borderBottom: '1px solid', borderColor: 'divider' }}
+      direction="row" spacing={1.25} useFlexGap
+      sx={{ flexWrap: 'wrap', alignItems: 'center', px: 2, py: 1.75, borderBottom: '1px solid', borderColor: 'divider' }}
     >
       {filters.map((filter) => {
         if (filter.type === 'search') {

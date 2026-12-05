@@ -52,8 +52,8 @@ export default function CropDialog({ src, aspect = 1, onCancel, onCropped }) {
             objectFit="contain"
           />
         </Box>
-        <Stack direction="row" spacing={2} alignItems="center" sx={{ px: 3, py: 2 }}>
-          <Typography variant="caption" color="text.secondary">Zoom</Typography>
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center', px: 3, py: 2 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>Zoom</Typography>
           <Slider min={1} max={3} step={0.05} value={zoom} onChange={(_, v) => setZoom(v)} />
         </Stack>
       </DialogContent>

@@ -83,6 +83,17 @@ test('validation: required + rules apply, opted-out types carry none', async () 
   await schema.validateAt('name', { name: 'ok' })
 })
 
+test('app-registered array types validate as arrays, not strings', async () => {
+  registerFieldType('tags', { arrayValue: true })
+  const m = new UiModel({ api: 'x', columns: [
+    { field: 'tags', headerName: 'Tags', type: 'tags' },
+    { field: 'labels', headerName: 'Labels', type: 'tags', required: true },
+  ] })
+  const s = m.getValidationSchema()
+  await s.validate({ tags: [], labels: ['a'] })
+  await assert.rejects(() => s.validate({ tags: [], labels: [] }), /at least one/i)
+})
+
 test('showIf fields are only required while visible', async () => {
   const m = new UiModel({
     api: 'x',

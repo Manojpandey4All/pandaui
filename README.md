@@ -75,6 +75,9 @@ yarn add react react-dom react-router-dom @tanstack/react-query \
          formik yup axios react-easy-crop
 ```
 
+Minimums: React 18, MUI 7 (`@mui/material`, `@mui/icons-material`) and `@mui/x-data-grid` 8 —
+the forms use MUI 7's `Grid` `size` prop. Developed and tested on React 19, MUI 9 and data grid 9.
+
 `axios` is only needed if you use `createApiClient`; `react-easy-crop` only if you use
 `type: 'image'` (it opens a crop dialog before upload).
 

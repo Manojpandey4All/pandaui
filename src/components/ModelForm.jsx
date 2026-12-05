@@ -21,7 +21,7 @@ export default function ModelForm({
       {fields.filter(visible).map((col) => {
         const error = (showAllErrors || touched[col.field]) ? (errors[col.field] ?? null) : null
         return (
-          <Grid item xs={col.formXs ?? 12} sm={col.formSm ?? 6} key={col.field}>
+          <Grid size={{ xs: col.formXs ?? 12, sm: col.formSm ?? 6 }} key={col.field}>
             {/* `values` is passed whole so a field type can react to its siblings. */}
             <FormField col={col} value={values[col.field]} values={values} onChange={onChange} onBlur={onBlur} error={error} recordId={values.id} readOnly={readOnly} />
           </Grid>
@@ -36,8 +36,7 @@ export default function ModelForm({
         {sections.map(({ section, fields }) => (
           <Box key={section} sx={{ mb: 2 }}>
             {!untitled && (
-              <Typography variant="overline" color="text.secondary"
-                sx={{ fontWeight: 700, letterSpacing: '0.06em', display: 'block', mb: 0.5 }}>
+              <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.06em', display: 'block', mb: 0.5 }}>
                 {section}
               </Typography>
             )}
@@ -49,9 +48,9 @@ export default function ModelForm({
   }
 
   return (
-    <Grid container spacing={2.5} alignItems="stretch">
+    <Grid container spacing={2.5} sx={{ alignItems: 'stretch' }}>
       {sections.map(({ section, fields }) => (
-        <Grid item xs={12} md={spans[section] ?? 12} key={section}>
+        <Grid size={{ xs: 12, md: spans[section] ?? 12 }} key={section}>
           <Paper sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', height: '100%', overflow: 'hidden' }}>
             {!untitled && (
               <Box sx={(t) => ({

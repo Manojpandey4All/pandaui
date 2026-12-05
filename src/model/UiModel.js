@@ -99,15 +99,17 @@ export class UiModel {
       if (col.readOnly || !isValidatedFieldType(col.type)) continue
       const label = col.formLabel ?? col.headerName ?? col.field
       let schema
+      if (isArrayFieldType(col.type)) {
+        // multilookup codes or an app-registered array type (e.g. tags) — a string
+        // rule would reject [] and silently block save. `required` = at least one.
+        schema = yup.array()
+        if (col.required) schema = schema.min(1, `Select at least one ${label.toLowerCase()}`)
+        shape[col.field] = schema.label(label)
+        continue
+      }
       switch (col.type) {
         case 'boolean':
           schema = yup.boolean(); break
-        case 'multilookup':
-          // Array of lookup codes. `required` means "pick at least one".
-          schema = yup.array().of(yup.string())
-          if (col.required) schema = schema.min(1, `Select at least one ${label.toLowerCase()}`)
-          shape[col.field] = schema.label(label)
-          continue
         case 'number':
           schema = yup.number().transform((_, o) => (o === '' ? undefined : Number(o))).typeError(`${label} must be a number`)
           if (col.min != null) schema = schema.min(col.min, `Minimum value is ${col.min}`)

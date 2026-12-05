@@ -9,15 +9,12 @@ export function PageHeader({ title, subtitle, action }) {
   return (
     <Stack
       direction={{ xs: 'column', sm: 'row' }}
-      alignItems={{ xs: 'stretch', sm: 'center' }}
-      justifyContent="space-between"
-      gap={2}
-      sx={{ mb: 2.5 }}
+      sx={{ alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', gap: 2, mb: 2.5 }}
     >
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="h5" sx={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{title}</Typography>
         {subtitle && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>{subtitle}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.25 }}>{subtitle}</Typography>
         )}
       </Box>
       {action}
@@ -29,14 +26,14 @@ export function Loading({ label = 'Loading…' }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 10 }}>
       <CircularProgress size={26} thickness={4} />
-      <Typography variant="body2" color="text.secondary">{label}</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>{label}</Typography>
     </Box>
   )
 }
 
 export function EmptyState({ message = 'Nothing here yet.', hint }) {
   return (
-    <Stack alignItems="center" justifyContent="center" spacing={1} sx={{ py: 6, px: 3, textAlign: 'center' }}>
+    <Stack spacing={1} sx={{ alignItems: 'center', justifyContent: 'center', py: 6, px: 3, textAlign: 'center' }}>
       <Box
         sx={(t) => ({
           width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center',
@@ -46,7 +43,7 @@ export function EmptyState({ message = 'Nothing here yet.', hint }) {
         <InboxOutlined fontSize="small" />
       </Box>
       <Typography variant="body2" sx={{ fontWeight: 600 }}>{message}</Typography>
-      {hint && <Typography variant="caption" color="text.secondary">{hint}</Typography>}
+      {hint && <Typography variant="caption" sx={{ color: 'text.secondary' }}>{hint}</Typography>}
     </Stack>
   )
 }
@@ -62,7 +59,7 @@ const STATUS_COLORS = {
 // Tonal rather than filled — a wall of saturated chips is the fastest way to
 // make a dense grid look loud.
 export function StatusChip({ value, size = 'small' }) {
-  if (value == null || value === '') return <Typography variant="body2" color="text.disabled">—</Typography>
+  if (value == null || value === '') return <Typography variant="body2" sx={{ color: 'text.disabled' }}>—</Typography>
   const key = String(value).toLowerCase()
   const color = STATUS_COLORS[key] || 'default'
   return (
@@ -88,7 +85,7 @@ export function StatusChip({ value, size = 'small' }) {
 export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', danger, onConfirm, onClose, loading }) {
   return (
     <Dialog open={open} onClose={loading ? undefined : onClose} maxWidth="xs" fullWidth
-      PaperProps={{ sx: { borderRadius: 3, p: 0.5 } }}>
+      slotProps={{ paper: { sx: { borderRadius: 3, p: 0.5 } } }}>
       <DialogTitle sx={{ fontWeight: 700, pb: 1 }}>{title}</DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ fontSize: 14 }}>{message}</DialogContentText>

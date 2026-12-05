@@ -19,7 +19,7 @@ export default defineConfig({
       formats: ['es'],
       fileName: () => 'ui-kit.js',
     },
-    rollupOptions: { external },
+    rolldownOptions: { external },
     sourcemap: true,
     // dist/ is committed so the package installs straight from a git URL with
     // no build step on the consumer side.

@@ -18,7 +18,7 @@ function GridFooter({ onRefresh, rowCount, label }) {
   const handle = () => { setSpin(true); onRefresh() }
   return (
     <GridFooterContainer sx={{ px: 1, borderTop: '1px solid', borderColor: 'divider' }}>
-      <Stack direction="row" alignItems="center" spacing={0.5} sx={{ pl: 1 }}>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', pl: 1 }}>
         <Tooltip title="Refresh">
           <IconButton size="small" onClick={handle}>
             <RefreshIcon fontSize="small" onAnimationEnd={() => setSpin(false)}
@@ -28,7 +28,7 @@ function GridFooter({ onRefresh, rowCount, label }) {
               }} />
           </IconButton>
         </Tooltip>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {rowCount} {label}{rowCount === 1 ? '' : 's'}
         </Typography>
       </Stack>
@@ -159,7 +159,7 @@ export default function GridBase({ model, basePath, onOpen, onNew }) {
     renderCell: ({ row }) => (
       // Model-supplied buttons come first — they are the row's primary verb, with
       // edit/delete as the generic fallbacks.
-      <Stack direction="row" spacing={0.25} className="rowActions" justifyContent="flex-end" sx={{ width: '100%' }}>
+      <Stack direction="row" spacing={0.25} className="rowActions" sx={{ justifyContent: 'flex-end', width: '100%' }}>
         {RowActions && <RowActions row={row} onRefresh={onRefresh} />}
         {canEdit && (
           <Tooltip title="Edit">
